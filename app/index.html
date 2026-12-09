@@ -230,7 +230,8 @@ function render(){
   else ch2.forEach((r,idx)=>{out+=(cb?frame(idx):'')+cs+top+dvh+GL(FLD(r),false).join('')+'</div></div>'});
   if(sm)for(let q=(LS?Math.ceil(ch2.length/N):ch2.length);q<cols*rows;q++)out+='<div class="ph"></div>';
   out+='</div>'}
- $('prev').innerHTML=out||'<div class="hint" style="padding:24px;font-size:14px">No items are selected. Press “Choose items…” and tick the items you want to print.</div>';mark();symFit();fit();markFit();divFit();{const c1=document.querySelector('img.cs');if(c1&&c1.decode)c1.decode().then(()=>{symFit();fit();markFit();divFit();place()}).catch(()=>{})}
+ $('prev').innerHTML=out||'<div class="hint" style="padding:24px;font-size:14px">No items are selected. Press “Choose items…” and tick the items you want to print.</div>';mark();symFit();fit();markFit();divFit();{const pi=[...document.querySelectorAll('.pic img')].filter(i=>!i.complete||!i.naturalWidth);if(pi.length)Promise.all(pi.map(i=>i.decode?i.decode().catch(()=>{}):new Promise(r=>{i.onload=i.onerror=r}))).then(()=>{symFit();fit();markFit();divFit();place()})}
+ {const c1=document.querySelector('img.cs');if(c1&&c1.decode)c1.decode().then(()=>{symFit();fit();markFit();divFit();place()}).catch(()=>{})}
  document.querySelectorAll('svg[data-bc]').forEach(s=>{try{JsBarcode(s,s.dataset.bc,{format:'CODE128',height:40,margin:0,fontSize:14,displayValue:s.dataset.bm!=='bars'});if(!s.getAttribute('viewBox'))s.setAttribute('viewBox',`0 0 ${parseFloat(s.getAttribute('width'))} ${parseFloat(s.getAttribute('height'))}`)}catch(e){}});fit();markFit();divFit();
  place()}
 const DRC={};

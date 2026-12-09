@@ -1,7 +1,7 @@
 # Board Maker – Windows desktop app
 
 Shelf price board / ticket maker. This folder builds a normal Windows installer
-(`BoardMaker-Setup-1.5.0.exe`) automatically on GitHub. **Works fully offline – the app never uses the internet.**
+(`BoardMaker-Setup-1.5.1.exe`) automatically on GitHub. **Works fully offline – the app never uses the internet.**
 
 ## Using the app (4 easy steps)
 1. **Add your items** – press *Choose file* (Excel or CSV) or open *Type or paste items*.
@@ -38,7 +38,7 @@ Upload with `git add . && git commit -m "Desktop app" && git push`, or on github
    (Or from a terminal: `git tag v1.5.1 && git push origin v1.5.1`.)
 3. Open the **Actions** tab. The job "Build Windows installer" runs for about 5 to 8 minutes.
 4. When it turns green, go to **Releases** > **v1.5.1** > **Assets** and download
-   `BoardMaker-Setup-1.5.0.exe`. Run it to install. A desktop shortcut and a Start-menu shortcut are created.
+   `BoardMaker-Setup-1.5.1.exe`. Run it to install. A desktop shortcut and a Start-menu shortcut are created.
 
 You can also run the job by hand: **Actions > Build Windows installer > Run workflow**;
 the installer then appears as a download at the bottom of that run ("BoardMaker-Windows-installer").
