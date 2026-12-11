@@ -80,7 +80,19 @@ button{cursor:pointer;background:var(--ac);color:#fff;border:0;font-weight:bold;
 #pvw{padding:0 14px}#pvw div{background:#fef3c7;color:#78350f;border:1px solid #f59e0b;border-radius:6px;padding:5px 8px;margin-top:6px;font-size:12px}
 #pvs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;align-items:center;gap:6px}#pvs .cap{font-size:12px;color:#555;margin-top:8px}
 .presets button.on{outline:2px solid #b91c1c;background:#fee2e2}
+.sty{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}.sty button{margin-top:0;padding:6px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);font-weight:normal;text-align:center}.sty button.on{outline:2px solid #b91c1c;background:#fee2e2;color:#111}.sty .sw{background:#fff;color:#111;padding:5px 5px 4px;margin-bottom:4px;line-height:1.15;display:flex;flex-direction:column;gap:2px;text-align:center}.sty .sw i{font-style:normal;font-size:8px;letter-spacing:.4px;font-weight:bold}.sty .sw b{font-size:11px}.sty .sw u{text-decoration:none;font-size:16px;font-weight:bold}.sty span{font-size:12px;font-weight:bold}
 @media print{#tour,#toast,#warn,#pv{display:none!important}}
+/* ---- simple look ---- */
+body{font-family:"Segoe UI",system-ui,Arial,sans-serif}
+h1{font-size:21px;letter-spacing:.2px;margin:0 0 8px}
+#side>details{border:1px solid var(--bd);border-radius:12px;padding:2px 12px 10px;margin:10px 0}
+#side>details>summary{font-size:15px}
+button{border-radius:8px;min-height:36px}
+#prt{min-height:46px;font-size:16px;border-radius:10px;box-shadow:0 2px 8px #b91c1c55}
+.seg{display:flex;background:var(--bg);border-radius:10px;padding:3px;margin:0 0 8px;border:1px solid var(--bd)}.seg button{margin:0;background:transparent;color:var(--mut);min-height:32px}.seg button.on{background:var(--panel);color:var(--ac);box-shadow:0 1px 3px #0003}
+.presets button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px}.presets svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}.presets b{font-size:13px}.presets small{font-weight:normal;color:var(--mut);font-size:11px}.presets button.on small{color:#7f1d1d}.presets button.on{color:#111}
+body.simple .adv{display:none!important}
+
 </style></head><body>
 <div id="app"><div id="side"><h1>Board Maker</h1>
 <div class="row"><button class="s" id="undo" disabled>↶ Undo</button><button class="s" id="reset">Reset</button><button class="s" id="help">? Help</button></div>
@@ -92,6 +104,7 @@ button{cursor:pointer;background:var(--ac);color:#fff;border:0;font-weight:bold;
 <details><summary>Type or paste items</summary><textarea id="data" spellcheck="false" placeholder="barcode, name, Arabic name, size, price, new price"></textarea><button class="s" id="smp">Sample</button></details></details>
 <details open><summary>2 · Pick a design</summary>
 <label>Quick start – tap one</label><div class="presets"><button class="s" data-p="board">Big price board</button><button class="s" data-p="two">1×2 – 2 per page</button><button class="s" data-p="land">2×2 landscape – 4 per page</button><button class="s" data-p="list">Price list (5 per board)</button></div>
+<label>Style – tap one to try, then edit anything</label><div class="sty" id="sty"></div><div class="hint">A style changes the look only (border, lines, fonts). Your items, header text and pictures stay. It is remembered for each layout.</div>
 <details><summary>Custom layout (optional)</summary>
 <div class="row"><div><label>Page (A4)</label><select id="lo"><option value="p">Portrait</option><option value="l">Landscape</option></select></div><div><label>Columns</label><input id="lc" type="number" min="1" max="100" step="1" value="1"></div><div><label>Rows</label><input id="lr" type="number" min="1" max="100" step="1" value="1"></div></div>
 <input id="lay" type="hidden" value="1,1,p,1"><div class="hint" id="lcount"></div>
@@ -110,7 +123,7 @@ button{cursor:pointer;background:var(--ac);color:#fff;border:0;font-weight:bold;
 <details><summary>Fine-tune</summary>
 <label>Header layout</label><select id="hl"><option value="c">All centered (stacked)</option><option value="pl">Picture on the left, text centered</option><option value="pr">Picture on the right, text centered</option><option value="m">Hand placed</option></select>
 <label>Header size</label><select id="hs"><option value="fill">Stretch to fill the width</option><option value="keep">Keep my size (shrink only if too big)</option></select>
-<label>Items below the header</label><select id="afm"><option value="wh">Fill everything (recommended)</option><option value="w">Keep height, stretch width only</option><option value="off">Off – I place them by hand (still kept inside the border)</option></select>
+<label>Item layout</label><select id="afm"><option value="wh">Auto – fill the ticket (recommended)</option><option value="w">Auto – keep text height</option><option value="off">Manual – I place items myself</option></select>
 <label>Gap between items (mm)</label><input id="igap" type="number" min="0" max="30" step="0.5" value="2">
 <label>Barcode</label><select id="bms"><option value="off">Hidden</option><option value="both">Bars + number</option><option value="num">Number only (no bars)</option><option value="bars">Bars only (no number)</option></select>
 <label>Border</label><div class="row"><select id="bs"><option value="none">None</option><option value="solid">solid</option><option value="dashed">dashed</option><option value="dotted">dotted</option><option value="double">double</option></select><select id="bon"><option value="t">Each ticket</option><option value="p">Whole page</option><option value="b">Both</option></select></div>
@@ -120,7 +133,7 @@ button{cursor:pointer;background:var(--ac);color:#fff;border:0;font-weight:bold;
 <details><summary>Advanced options</summary><div class="hint">Click an item and drag it to move it. Hold Shift and click to select several items, then move, resize or change them together. Side squares stretch, corner squares resize keeping the shape. Border and Whole grid (pick them in the list) have a + to move them; drag the red print-area line to change margins. Gap and Line/Round/Space buttons sit on the first ticket – hold a button to repeat.</div>
 <label>Part to adjust</label><select id="ps"></select>
 <div class="row"><label class="ck"><input type="checkbox" id="pon"> Show</label><label class="ck"><input type="checkbox" id="pb"> Bold</label></div>
-<div id="afrow"><label>Auto-fit for this item</label><select id="paf"><option value="">Follow ticket setting</option><option value="wh">Stretch width + height</option><option value="w">Stretch width only</option><option value="h">Stretch height only</option><option value="off">Don't stretch (only shrink if too big)</option></select></div>
+<div id="afrow"><label>Auto-fit for this item</label><select id="paf"><option value="">Follow ticket setting</option><option value="wh">Stretch width + height</option><option value="w">Stretch width only</option><option value="h">Stretch height only</option><option value="off">Keep size (only shrink if too big)</option></select></div>
 <div id="txt"><div class="row"><label class="ck"><input type="checkbox" id="pit"> Italic</label><label class="ck"><input type="checkbox" id="psh"> Shadow</label></div>
 <label>Font</label><select id="pf"><option value="">Default</option><option value="Impact">Impact</option><option value="'Arial Black'">Arial Black</option><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="'Times New Roman'">Times New Roman</option><option value="Tahoma">Tahoma</option><option value="Verdana">Verdana</option><option value="'Trebuchet MS'">Trebuchet MS</option><option value="'Courier New'">Courier New</option><option value="'Comic Sans MS'">Comic Sans MS</option><option value="'Segoe UI'">Segoe UI</option><option value="'Traditional Arabic'">Traditional Arabic</option><option value="'Simplified Arabic'">Simplified Arabic</option></select>
 <div class="row"><div><label>Thickness (mm)</label><input id="pow" type="number" min="0" max="3" step="0.05" value="0"></div><div><label>Letter spacing (mm)</label><input id="pls" type="number" min="-1" max="10" step="0.1" value="0"></div></div></div>
@@ -144,7 +157,7 @@ button{cursor:pointer;background:var(--ac);color:#fff;border:0;font-weight:bold;
 <div class="hint" id="mnote"></div><div class="tw" id="mt"></div><button id="md">Done</button></div></div>
 <div id="sb" hidden><div class="modal"><h2>Choose items to print</h2><input id="sq" placeholder="Search…"><div class="row"><button class="s" id="sall">Select all shown</button><button class="s" id="snone">Select none shown</button></div><div id="sl" class="sl"></div><div class="hint" id="sn"></div><button id="sd">Done</button></div></div>
 <div id="tour" hidden><div class="modal"><h2 id="tt"></h2><p id="tb"></p><div class="hint" id="tn"></div><div class="row"><button class="s" id="tskip"></button><button class="s" id="tprev"></button><button id="tnext"></button></div></div></div>
-<div id="pv" hidden><div id="pvh"><b id="pvt"></b><span id="pvi"></span><span style="flex:1"></span><button class="s" id="pvb"></button><button id="pvp"></button></div><div id="pvw"></div><div id="pvs"></div></div>
+<div id="pv" hidden><div id="pvh"><b id="pvt"></b><span id="pvi"></span><span style="flex:1"></span><label id="pvdl" style="font-size:13px;display:flex;gap:6px;align-items:center;margin:0;color:#333;cursor:pointer"><input type="checkbox" id="pvdlg" style="width:auto;margin:0"> Choose printer / copies</label><button class="s" id="pvb"></button><button id="pvp"></button></div><div id="pvw"></div><div id="pvs"></div></div>
 <div id="toast" hidden></div>
 <div id="ov"></div><div class="gl" id="gx"></div><div class="gl" id="gy"></div>
 <script>
@@ -425,7 +438,7 @@ $('mth').oninput=()=>{const v=+$('mth').value;if(v>0){T.xw=cl(v,.05,5);sv();rend
 const layUI=()=>{const [c,r,o]=$('lay').value.split(',');$('lc').value=+c||1;$('lr').value=+r||1;$('lo').value=o==='l'?'l':'p'};
 ['lo','lc','lr','im'].forEach(f=>$(f).onchange=()=>{if(f!=='im')setLay();loadT();ui();render()});
 $('smp').onclick=()=>{$('data').value=SAMPLE_TXT;S.set('bm_mapset','');SELX.clear();render()};$('clr').onclick=()=>{$('data').value='';fname='';SELX.clear();render()};
-$('prt').onclick=()=>{parse();if(!last.items.length)return say('Nothing to print yet – choose a file or paste items first.','bad');if(last.items.length-SELX.size<1)return say('No items are selected – open “Choose items…” and tick the items to print.','bad');$('sm').checked=false;render();(()=>{const q=$('lay').value.split(',');window.bm?bm.print({pageSize:q[4]||'A4',landscape:q[2]==='l'}):window.print()})()};
+$('prt').onclick=()=>{parse();if(!last.items.length)return say('Nothing to print yet – choose a file or paste items first.','bad');if(last.items.length-SELX.size<1)return say('No items are selected – open “Choose items…” and tick the items to print.','bad');$('sm').checked=false;render();(()=>{const q=$('lay').value.split(',');window.bm?bm.print({pageSize:q[4]||'A4',landscape:q[2]==='l',dialog:!!($('pvdlg')&&$('pvdlg').checked)}):window.print()})()};
 ['lay','im','cm','cur','rowsn','cd','ccur'].forEach(f=>{const v=S.get('bm_'+f);if(v!==null)$(f).value=v});const d0=S.get('bm_data');if(d0!==null)$('data').value=d0;
 try{MAP=JSON.parse(S.get('bm_map'))}catch(e){}MAP=MAP||{bc:0,n:1,a:2,z:3,p:4,q:5};try{PICS=JSON.parse(S.get('bm_pics'))||[]}catch(e){}if(!PICS.length){[S.get('bm_himg'),S.get('bm_logo')].forEach((x,i)=>{if(x&&x.length<400000)PICS.push({id:i+1,src:x})});if(PICS.length)savePics()}
 if(S.get('bm_cd')===null){const c0=$('cur').value;$('cd').value=($('cm').value==='s')?'s':(['R.O','OMR'].includes(c0)?c0:'c');$('ccur').value=c0}curSync();ipbSync();if(S.get('bm_lay')==='1,1,p,2'){$('im').value='m'}if(!$('lay').value)$('lay').value='1,1,p,1';layUI();setLay();try{MODELS=JSON.parse(S.get('bm_models'))||{}}catch(e){}mrebuild(S.get('bm_curmodel'));try{const j=JSON.parse(S.get('bm_hdrs'));if(Array.isArray(j)&&j.length)HDRS=j}catch(e){}if(S.get('bm_hdrs')===null){const l=[S.get('bm_h1'),S.get('bm_h2')].filter(x=>x!=null&&x!=='');if(l.length)HDRS=l.map((t,i)=>({id:i+1,text:t}))}hrebuild();rebuildPS();loadT();ui();render();if(document.fonts)document.fonts.ready.then(()=>{symFit();fit();markFit();divFit();place()});
@@ -453,31 +466,70 @@ const PRE={board:{lay:'1,1,p,1',n:1,t:{s:'solid',on:'t',w:1.5,pd:4,ig:4,af:1,afw
 document.querySelectorAll('.presets button').forEach(b=>b.onclick=()=>{const P=PRE[b.dataset.p];if(!P)return;
  q('lay').value=P.lay;layUI();setLay();q('ipb').value=P.n;q('im').value=P.n>1?'m':'1';if(P.n>1)q('rowsn').value=P.n;
  document.querySelectorAll('.presets button').forEach(x=>x.classList.toggle('on',x===b));
- loadT();Object.assign(T,P.t);Object.keys(T.P).forEach(k=>{const z=T.P[k];if(z&&k!=='dv'&&k!=='om'){z.x=0;z.y=0;z.w=100;z.h=100;z.af=''}});sv();ui();pui();render();toast('Design applied: '+b.textContent)});
+ const had=!!S.get(key());loadT();if(!had){Object.assign(T,P.t);Object.keys(T.P).forEach(k=>{const z=T.P[k];if(z&&k!=='dv'&&k!=='om'){z.x=0;z.y=0;z.w=100;z.h=100;z.af=''}})}sv();ui();pui();render();const bn=(b.querySelector('b')||b).textContent;toast(had?'Your saved settings for this layout are back: '+bn:'Design applied: '+bn)});
+/* ---- ready-made styles ---- */
+const STY=[
+ {id:'classic',n:'Classic',s:'solid',w:1.2,r:0,pd:3,dv:1,ig:3,pg:0,f:{hd:'Arial Black',n:'Arial Black',a:'Traditional Arabic',z:'Arial',o:'Impact',p:'Impact'},b:{a:1,z:1}},
+ {id:'bold',n:'Bold frame',s:'solid',w:2.8,r:0,pd:4,dv:1,ig:3,pg:0,f:{hd:'Arial Black',n:'Arial Black',a:'Simplified Arabic',z:'Arial Black',o:'Impact',p:'Impact'},b:{a:1,z:1},ow:{p:.3}},
+ {id:'round',n:'Soft round',s:'solid',w:1.5,r:6,pd:4,dv:0,ig:3,pg:0,f:{hd:'Trebuchet MS',n:'Trebuchet MS',a:'Simplified Arabic',z:'Trebuchet MS',o:'Trebuchet MS',p:'Impact'},b:{a:1,z:0}},
+ {id:'double',n:'Double line',s:'double',w:2.4,r:0,pd:4,dv:1,ig:3,pg:0,f:{hd:'Georgia',n:'Georgia',a:'Traditional Arabic',z:'Georgia',o:'Georgia',p:'Georgia'},b:{a:1,z:0}},
+ {id:'dash',n:'Cut-out',s:'dashed',w:1.2,r:3,pd:3,dv:0,ig:3,pg:1,f:{hd:'Verdana',n:'Verdana',a:'Simplified Arabic',z:'Verdana',o:'Verdana',p:'Arial Black'},b:{a:1,z:0}},
+ {id:'min',n:'Clean minimal',s:'none',w:.4,r:0,pd:2,dv:0,ig:3,pg:0,f:{hd:'Segoe UI',n:'Segoe UI',a:'Segoe UI',z:'Segoe UI',o:'Segoe UI',p:'Arial Black'},b:{a:0,z:0,o:0}},
+ {id:'shout',n:'Price shout',s:'solid',w:2,r:2,pd:3,dv:1,ig:3,pg:0,f:{hd:'Arial Black',n:'Arial Black',a:'Simplified Arabic',z:'Arial',o:'Impact',p:'Impact'},b:{a:1,z:1},ow:{p:.5},sh:{p:1}},
+ {id:'receipt',n:'Receipt',s:'dotted',w:1.6,r:0,pd:3,dv:1,ig:3,pg:0,f:{hd:'Courier New',n:'Courier New',a:'Simplified Arabic',z:'Courier New',o:'Courier New',p:'Courier New'},b:{a:1,z:1}}
+];
+const stySw=d=>{const bw=d.s==='double'?5:Math.max(1,Math.min(4,Math.round(d.w*1.5))),f=k=>"font-family:'"+d.f[k]+"'";return `<button data-st="${d.id}" title="${d.n}"><div class="sw" style="border:${d.s==='none'?'1px dashed #bbb':bw+'px '+d.s+' #111'};border-radius:${Math.min(12,d.r*2)}px"><i style="${f('hd')}">STORE NAME</i><b style="${f('n')}">Almond USA</b><u style="${f('p')}">4.390</u></div><span>${d.n}</span></button>`};
+const applySty=id=>{const d=STY.find(x=>x.id===id);if(!d)return;
+ T.s=d.s;T.w=d.w;T.r=d.r;T.pd=d.pd;T.dv=d.dv;T.ig=d.ig;T.pg=d.pg;
+ ['hd','n','a','z','o','p'].forEach(k=>{const z=T.P[k]||(T.P[k]=mk(0));z.f=d.f[k]||'';z.b=(d.b&&k in d.b)?d.b[k]:(['hd','n','o','p'].includes(k)?1:0);z.it=(d.it&&d.it[k])||0;z.sh=(d.sh&&d.sh[k])||0;z.ow=(d.ow&&d.ow[k])||0;z.ls=(d.ls&&d.ls[k])||0});
+ T.sty=id;ens();sv();ui();pui();render();toast('Style applied: '+d.n+' – edit anything you like')};
+q('sty').innerHTML=STY.map(stySw).join('');
+q('sty').querySelectorAll('button').forEach(b=>b.onclick=()=>applySty(b.dataset.st));
+setInterval(()=>{if(!T)return;q('sty').querySelectorAll('button').forEach(x=>x.classList.toggle('on',T.sty===x.dataset.st))},500);
+/* ---- simple / advanced panel ---- */
+(()=>{const side=q('side'),lab=e=>{const p=e&&e.previousElementSibling;return p&&p.tagName==='LABEL'?p:null},sub=(box,re)=>[...box.children].find(x=>x.tagName==='DETAILS'&&re.test(x.firstElementChild.textContent));
+ const step2=sub(side,/Pick a design/),more=side.querySelector('details.more'),custom=sub(step2,/Custom layout/),saved=sub(more,/saved designs/),hdr=sub(more,/Header & pictures/);
+ step2.firstElementChild.textContent='2 · Choose layout & style';custom.classList.add('adv');more.classList.add('adv');more.firstElementChild.textContent='Advanced tools';
+ saved.firstElementChild.textContent='★ My saved designs';step2.insertBefore(saved,custom);
+ const s3=document.createElement('details');s3.open=true;s3.innerHTML='<summary>3 · Your shop details</summary>';
+ hdr.firstElementChild.textContent='Header text & logo';hdr.open=true;s3.append(hdr);
+ const mv=(id,nl)=>{const e=q(id),l=lab(e);if(l){if(nl)l.textContent=nl;s3.append(l)}s3.append(e)};
+ mv('hl','Logo position');mv('cd','Currency');s3.append(q('ccur'));mv('bms','Barcode');
+ const tip=document.createElement('div');tip.className='hint';tip.textContent='Need more control? Switch to Advanced at the top.';s3.append(tip);side.insertBefore(s3,more);
+ const ICON={board:'<svg viewBox="0 0 40 40"><rect x="9" y="3" width="22" height="34" rx="2"/><path d="M13 12h14M13 20h14M13 29h14"/></svg>',two:'<svg viewBox="0 0 40 40"><rect x="9" y="3" width="22" height="15" rx="2"/><rect x="9" y="22" width="22" height="15" rx="2"/></svg>',land:'<svg viewBox="0 0 40 40"><rect x="3" y="9" width="15" height="10" rx="2"/><rect x="22" y="9" width="15" height="10" rx="2"/><rect x="3" y="22" width="15" height="10" rx="2"/><rect x="22" y="22" width="15" height="10" rx="2"/></svg>',list:'<svg viewBox="0 0 40 40"><rect x="9" y="3" width="22" height="34" rx="2"/><path d="M13 10h14M13 16h14M13 22h14M13 28h14M13 34h14" stroke-width="1.2"/></svg>'},
+ PL={board:['Big price board','1 per page'],two:['1×2 layout','2 per page'],land:['2×2 landscape','4 per page'],list:['Price list','5 per board']};
+ document.querySelectorAll('.presets button').forEach(b=>{const k=b.dataset.p,x=PL[k];if(x)b.innerHTML=ICON[k]+'<b>'+x[0]+'</b><small>'+x[1]+'</small>'});
+ [...q('side').querySelectorAll('label')].filter(l=>/Quick start/.test(l.textContent)).forEach(l=>l.textContent='Layout – tap one');
+ const bar=document.createElement('div');bar.className='seg';bar.innerHTML='<button data-m="simple">Simple</button><button data-m="adv">Advanced</button>';side.insertBefore(bar,side.children[1]);
+ const setMode=m=>{document.body.classList.toggle('simple',m==='simple');bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));S.set('bm_mode',m)};
+ bar.onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};setMode(S.get('bm_mode')==='adv'?'adv':'simple')})();
+/* ---- drop a file onto the window ---- */
+['dragover','drop'].forEach(n=>window.addEventListener(n,e=>{e.preventDefault();if(n==='drop'&&e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){try{q('file').files=e.dataTransfer.files;q('file').dispatchEvent(new Event('change',{bubbles:true}))}catch(x){}}}));
 /* ---- undo / reset ---- */
 const HIST=[];let cur=null,hk=key();
 const markPre=()=>{const L0=q('lay').value,n=+q('ipb').value||1;document.querySelectorAll('.presets button').forEach(x=>{const P=PRE[x.dataset.p];x.classList.toggle('on',!!P&&P.lay===L0&&P.n===n)})};
 setInterval(()=>{markPre();if(!T||dr||HD)return;if(key()!==hk){hk=key();HIST.length=0;cur=null}const j=JSON.stringify(T);if(j===cur)return;if(cur!==null){HIST.push(cur);if(HIST.length>40)HIST.shift()}cur=j;q('undo').disabled=!HIST.length},500);
 q('undo').onclick=()=>{if(!HIST.length)return;const j=HIST.pop(),o=JSON.parse(j);S.set(key(),j);S.set('bm_gr_'+q('lay').value,JSON.stringify(o.gr||[]));loadT();ui();pui();render();cur=JSON.stringify(T);q('undo').disabled=!HIST.length};
 let rt;q('reset').onclick=()=>{const b=q('reset');if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to confirm';rt=setTimeout(()=>{delete b.dataset.arm;b.textContent='Reset'},3000);return}
- clearTimeout(rt);delete b.dataset.arm;b.textContent='Reset';S.set(key(),'');S.set('bm_gr_'+q('lay').value,'[]');loadT();ui();pui();render();toast('Design reset')};
+ clearTimeout(rt);delete b.dataset.arm;b.textContent='Reset';S.set(key(),'');S.set('bm_gr_'+q('lay').value,'[]');loadT();ui();pui();render();{const L0=q('lay').value,n0=+q('ipb').value||1,pb=[...document.querySelectorAll('.presets button')].find(x=>{const P=PRE[x.dataset.p];return P&&P.lay===L0&&P.n===n0});if(pb)pb.click()}toast('Design reset')};
 /* ---- live warnings ---- */
 function warn(){if(!q('warn'))return;const w=[];let small=0,out=0,ov=0;
  document.querySelectorAll('.pt.n,.pt.p,.pt.o,.pt.hd,.pt.a,.pt.z').forEach(e=>{const r=e.getBoundingClientRect();if(r.height>0&&r.height/u<3.2)small++});
  document.querySelectorAll('.cell').forEach(c=>{const cr=c.getBoundingClientRect(),a=[...c.querySelectorAll('.pt')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0);
   a.forEach(r=>{if(r.left<cr.left-2||r.right>cr.right+2||r.top<cr.top-2||r.bottom>cr.bottom+2)out++});
   for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){const x=Math.min(a[i].right,a[j].right)-Math.max(a[i].left,a[j].left),y=Math.min(a[i].bottom,a[j].bottom)-Math.max(a[i].top,a[j].top),hs=Math.min(a[i].height,a[j].height),ws=Math.min(a[i].width,a[j].width);if(x>.2*ws&&y>.2*hs)ov++}});
- if(ov)w.push(T.af?'Some items overlap. Raise the gap between items, or set Header size to “Keep my size”.':'Some items overlap. Move them apart, or set “Items below the header” to Fill everything.');
+ if(ov)w.push(T.af?'Some items overlap. Raise the gap between items, or set Header size to “Keep my size”.':'Some items overlap. Move them apart, or set “Item layout” to Auto – fill the ticket (Advanced tools).');
  if(!last.items.length)w.push('You are seeing sample data. Choose your items file in step 1.');
+ {const num=v=>{const m=String(v||'').replace(/,/g,'.').match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN};let bad=0;last.items.forEach(i=>{const a=num(i.p),b=num(i.q);if(!isNaN(a)&&!isNaN(b)&&a>0&&b>=a)bad++});if(bad)w.push(bad+' item'+(bad>1?'s have':' has')+' a new price that is not lower than the old price – the old price is printed crossed out anyway. Check your file.')}
  if(small)w.push('Some text is very small (under about 8 pt). Use fewer labels per page or turn off extra lines.');
- if(out)w.push('Some items go outside their ticket. Set “Items below the header” to Fill everything.');
+ if(out)w.push('Some items go outside their ticket. Set “Item layout” to Auto – fill the ticket (Advanced tools).');
  q('warn').innerHTML=w.map(x=>'<div>⚠ '+x.replace(/</g,'&lt;')+'</div>').join('')}
 const _df=divFit;divFit=function(){_df.apply(this,arguments);try{warn()}catch(e){}};
 /* ---- first-run tour ---- */
 const TOUR=[['Welcome 👋','Board Maker turns your item list into price boards and shelf labels in 4 easy steps. This tour takes 30 seconds.'],
 ['1 · Add your items','Press “Choose file” (Excel or CSV), or open “Type or paste items”. Press “Choose items…” to untick anything you do not want to print.'],
-['2 · Pick a design','Tap one of the Quick start buttons. The page layout, border and spacing are set for you, and the text stretches to fill each border automatically.'],
-['3 · Check the preview','The page on the right shows your tickets. Yellow notes above the Print button tell you if something needs attention. Made a mistake? Press Undo.'],
+['2 · Choose layout & style','Tap a layout, then tap a style. The text stretches to fill each border automatically, and you can change anything afterwards. Your choices are remembered for each layout.'],
+['3 · Your shop details','Add your header text and logo, then pick the currency and barcode. Need finer control? Switch to Advanced at the top of the panel.'],
 ['4 · Preview & print','Press “Preview & print”. You will see every page exactly as it will print, and nothing is printed until you press “Print now”.']];
 let ti=0;
 function tourText(){const s=TOUR[ti];q('tt').textContent=s[0];q('tb').textContent=s[1];q('tn').textContent=(ti+1)+' / '+TOUR.length;
@@ -497,7 +549,10 @@ function buildPv(){const box=q('pvs');box.innerHTML='';const pages=[...document.
 const closePv=()=>{if(q('pv').hidden)return;q('pv').hidden=true;q('sm').checked=pvWas;render()};
 q('prt').onclick=()=>{parse();if(!last.items.length)return say('Nothing to print yet – choose a file or paste items first.','bad');if(last.items.length-SELX.size<1)return say('No items are selected – open “Choose items…” and tick the items to print.','bad');
  pvWas=q('sm').checked;q('sm').checked=false;render();q('pv').hidden=false;q('pvs').innerHTML='';setTimeout(buildPv,250)};
-q('pvb').onclick=closePv;q('pvp').onclick=()=>{q('pv').hidden=true;prtOrig()};
+let pvT=0;const backEdit=(ok,why)=>{clearTimeout(pvT);if(!q('sm').checked&&q('pv').hidden){q('sm').checked=pvWas;render()}if(ok===true)toast('Sent to the printer ✔');else if(ok===false&&why!=='cancelled'&&why!=='Print job canceled')toast('Printing did not start'+(why?' ('+why+')':'')+'. Check that a printer is installed and set as default in Windows, or tick “Choose printer / copies”.')};
+if(window.bm&&bm.onPrinted)bm.onPrinted(backEdit);
+q('pvdlg').checked=S.get('bm_pdlg')==='1';q('pvdlg').onchange=()=>S.set('bm_pdlg',q('pvdlg').checked?'1':'0');
+q('pvb').onclick=closePv;q('pvp').onclick=()=>{q('pv').hidden=true;prtOrig();if(window.bm){clearTimeout(pvT);pvT=setTimeout(backEdit,8000)}else backEdit()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePv()});
 /* ---- moving or resizing on the preview keeps exactly what you see ---- */
 let baked=false;
@@ -512,7 +567,7 @@ window.addEventListener('pointermove',e=>{if(baked||!(dr||HD))return;const g=dr|
  const els=keys.map(k=>document.querySelector('.cell [data-k="'+k+'"]')).filter(x=>x&&x.matches('.pt'));if(!els.length)return;
  const under=document.elementFromPoint(g.x0,g.y0),cell=(under&&under.closest&&under.closest('.cell'))||els[0].closest('.cell');
  const zones=new Set(els.map(isHdEl));let changed=false;
- zones.forEach(h=>{if(h?T.hl!=='m':!!T.af){bakeZone(h,cell);changed=true;toast(h?'Header is now “Hand placed” so your move stays. Change it in Fine-tune.':'Items below the header are now “Off” (hand placed) so your move stays. Change it in Fine-tune.')}});
+ zones.forEach(h=>{if(h?T.hl!=='m':!!T.af){bakeZone(h,cell);changed=true;toast(h?'Header is now “Hand placed” so your move stays. Change it in Advanced tools.':'Item layout is now “Manual” so your move stays. Change it in Advanced tools.')}});
  if(!changed)return;
  if(dr){const r=k=>T.P[k];dr.qx=r(dr.k).x;dr.qy=r(dr.k).y;if(dr.multi)dr.multi.forEach(m=>{m.qx=r(m.k).x;m.qy=r(m.k).y})}
  else if(HD.kind==='part'){const q=T.P[HD.k];HD.q0={x:q.x,y:q.y,s:q.s,w:q.w,h:q.h}}

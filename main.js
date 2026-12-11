@@ -37,7 +37,7 @@ if (!app.requestSingleInstanceLock()) {
     win.loadFile(path.join(__dirname, 'app', 'index.html'));
     // never open another window or leave the app (no browser, no internet)
     win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
-    win.webContents.on('will-navigate', (e, url) => { if (!/^file:/i.test(url)) e.preventDefault(); });
+    win.webContents.on('will-navigate', (e, url) => { if (url !== win.webContents.getURL()) e.preventDefault(); }); // a dropped file must never replace the app
     win.on('closed', () => { win = null; });
   }
 
@@ -50,12 +50,15 @@ if (!app.requestSingleInstanceLock()) {
     const sizes = ['A3', 'A4', 'A5', 'A6'];
     const pageSize = sizes.includes(o && o.pageSize) ? o.pageSize : 'A4';
     e.sender.print({
-      silent: true,
+      silent: !(o && o.dialog),
       printBackground: true,
       pageSize,
       landscape: !!(o && o.landscape),
       margins: { marginType: 'none' }
-    }, (ok, reason) => { if (!ok) console.error('Print failed:', reason); });
+    }, (ok, reason) => {
+      if (!ok) console.error('Print failed:', reason);
+      if (!e.sender.isDestroyed()) e.sender.send('print-done', ok, reason || '');
+    });
   });
 
   app.whenReady().then(() => {
