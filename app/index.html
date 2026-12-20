@@ -494,7 +494,7 @@ setInterval(()=>{if(!T)return;q('sty').querySelectorAll('button').forEach(x=>x.c
  const s3=document.createElement('details');s3.open=true;s3.innerHTML='<summary>3 · Your shop details</summary>';
  hdr.firstElementChild.textContent='Header text & logo';hdr.open=true;s3.append(hdr);
  const mv=(id,nl)=>{const e=q(id),l=lab(e);if(l){if(nl)l.textContent=nl;s3.append(l)}s3.append(e)};
- mv('hl','Logo position');mv('cd','Currency');s3.append(q('ccur'));mv('bms','Barcode');
+ mv('hl','Logo position');mv('cd','Currency');s3.append(q('ccur'));mv('bms','Barcode');mv('bns');
  const tip=document.createElement('div');tip.className='hint';tip.textContent='Need more control? Switch to Advanced at the top.';s3.append(tip);side.insertBefore(s3,more);
  const ICON={board:'<svg viewBox="0 0 40 40"><rect x="9" y="3" width="22" height="34" rx="2"/><path d="M13 12h14M13 20h14M13 29h14"/></svg>',two:'<svg viewBox="0 0 40 40"><rect x="9" y="3" width="22" height="15" rx="2"/><rect x="9" y="22" width="22" height="15" rx="2"/></svg>',land:'<svg viewBox="0 0 40 40"><rect x="3" y="9" width="15" height="10" rx="2"/><rect x="22" y="9" width="15" height="10" rx="2"/><rect x="3" y="22" width="15" height="10" rx="2"/><rect x="22" y="22" width="15" height="10" rx="2"/></svg>',list:'<svg viewBox="0 0 40 40"><rect x="9" y="3" width="22" height="34" rx="2"/><path d="M13 10h14M13 16h14M13 22h14M13 28h14M13 34h14" stroke-width="1.2"/></svg>'},
  PL={board:['Big price board','1 per page'],two:['1×2 layout','2 per page'],land:['2×2 landscape','4 per page'],list:['Price list','5 per board']};
