@@ -212,7 +212,7 @@ $('file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
 function mrender(){const p=parse(),R=p.R,nc=Math.min(999,Math.max(8,...R.slice(0,50).map(r=>r.length))),L=i=>i+1;
 
  $('mgrid').innerHTML=F.map(([k,n])=>`<label>${n}<input type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="none" data-k="${k}" value="${p.map[k]>=0?p.map[k]+1:''}"></label>`).join('');$('sep').value=S.get('bm_sep')||'auto';
- $('mt').innerHTML='<table><tr>'+Array.from({length:nc},(_,i)=>`<th>${L(i)}</th>`).join('')+'</tr>'+R.slice(0,5).map((r,ri)=>`<tr${ri==0&&p.h?' style="opacity:.5"':''}>`+Array.from({length:nc},(_,i)=>`<td>${esc(r[i]||'')}</td>`).join('')+'</tr>').join('')+'</table>';
+ $('mt').innerHTML='<table><tr>'+Array.from({length:nc},(_,i)=>`<th>${L(i)}</th>`).join('')+'</tr>'+R.map((r,ri)=>`<tr${ri==0&&p.h?' style="opacity:.5"':''}>`+Array.from({length:nc},(_,i)=>`<td>${esc(r[i]||'')}</td>`).join('')+'</tr>').join('')+'</table>';
  $('mnote').textContent=R.length?(p.h?'First row looks like titles and is skipped. ':'')+p.items.length+' items found.':'No data yet – choose a file first.'}
 $('cols').onclick=()=>{$('mb').hidden=false;mrender()};$('md').onclick=$('mb').onclick=e=>{if(e.target===$('md')||e.target===$('mb'))$('mb').hidden=true};
 $('mgrid').onchange=e=>{Object.assign(MAP,last.map);const _v=Math.round(+e.target.value);MAP[e.target.dataset.k]=(_v>=1&&_v<=999)?_v-1:-1;S.set('bm_map',JSON.stringify(MAP));S.set('bm_mapset','1');render();mrender()};
