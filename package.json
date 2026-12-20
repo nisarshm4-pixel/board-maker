@@ -1,7 +1,7 @@
 {
   "name": "board-maker",
   "productName": "Board Maker",
-  "version": "1.5.8",
+  "version": "1.5.9",
   "description": "Shelf price board and ticket maker",
   "author": "Al-Isteqrar Group",
   "main": "main.js",
