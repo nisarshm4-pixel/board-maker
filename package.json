@@ -1,53 +1,24 @@
 {
-  "name": "board-maker",
-  "productName": "Board Maker",
-  "version": "1.5.9",
-  "description": "Shelf price board and ticket maker",
-  "author": "Al-Isteqrar Group",
+  "name": "barcode-label-printer",
+  "version": "1.0.6",
+  "description": "Barcode and Shelf label printer",
   "main": "main.js",
-  "private": true,
+  "author": "You",
   "scripts": {
-    "start": "electron .",
-    "dist": "electron-builder --win --x64 --publish never"
+    "start": "electron ."
   },
   "devDependencies": {
     "electron": "^33.2.0",
     "electron-builder": "^25.1.8"
   },
   "build": {
-    "appId": "com.alisteqrar.boardmaker",
-    "productName": "Board Maker",
-    "copyright": "Al-Isteqrar Group",
-    "directories": {
-      "output": "dist"
-    },
-    "files": [
-      "main.js",
-      "preload.js",
-      "package.json",
-      "app/**/*",
-      "build/icon.png"
-    ],
+    "appId": "com.local.barcodelabelprinter",
+    "productName": "Barcode Label Printer",
+    "files": ["main.js", "preload.js", "index.html"],
     "win": {
-      "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        }
-      ],
-      "icon": "build/icon.ico",
-      "artifactName": "BoardMaker-Setup-${version}.exe"
-    },
-    "nsis": {
-      "oneClick": false,
-      "perMachine": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "Board Maker",
-      "deleteAppDataOnUninstall": false
+      "target": "nsis",
+      "icon": "icon.ico",
+      "artifactName": "BarcodeLabelPrinterSetup.exe"
     }
   }
 }
