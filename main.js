@@ -1,76 +1,107 @@
-const { app, BrowserWindow, Menu, ipcMain, session } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain, dialog, screen, session } = require('electron');
 const path = require('path');
 
-// Fully offline: never touch the network (no updates, no telemetry, no background requests).
+// ================== EDIT THESE TWO NAMES ==================
+// Type the printer names EXACTLY as shown in Windows
+// (Settings > Printers & scanners). Press Ctrl+Shift+L inside
+// the app to see the list of names.
+// Leave as is to use the Windows default printer.
+const PRINTERS = {
+  normal: 'BARCODE',
+  shelf:  'SHELF'
+};
+// ===========================================================
+
+
+// Fully offline: no internet access from the app.
 app.commandLine.appendSwitch('disable-background-networking');
 app.commandLine.appendSwitch('disable-component-update');
-app.commandLine.appendSwitch('disable-sync');
-app.commandLine.appendSwitch('no-pings');
 app.commandLine.appendSwitch('disable-domain-reliability');
-app.commandLine.appendSwitch('disable-features', 'NetworkPrediction,OptimizationHints,MediaRouter,Translate');
+app.commandLine.appendSwitch('disable-features', 'Translate,MediaRouter,OptimizationHints');
+app.commandLine.appendSwitch('no-pings');
 
-if (!app.requestSingleInstanceLock()) {
+let win;
+
+function createWindow() {
+  win = new BrowserWindow({
+        width: 800,
+    height: Math.min(900, screen.getPrimaryDisplay().workAreaSize.height - 50),
+    useContentSize: true,
+    minWidth: 800,
+    maxWidth: 800,
+    maximizable: false,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: false,
+      nodeIntegration: false
+    }
+  });
+  Menu.setApplicationMenu(null);
+  win.loadFile(path.join(__dirname, 'index.html'));
+
+  // Block every non-local request, external link and permission.
+  const ses = session.defaultSession;
+  ses.webRequest.onBeforeRequest((details, cb) => cb({ cancel: !/^(file|data|blob|devtools):/i.test(details.url) }));
+  ses.setPermissionRequestHandler((wc, permission, cb) => cb(false));
+  ses.setPermissionCheckHandler(() => false);
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (e, url) => { if (!/^file:/i.test(url)) e.preventDefault(); });
+
+  // Ctrl+Shift+L = show installed printer names
+  win.webContents.on('before-input-event', async (e, input) => {
+    if (input.type === 'keyDown' && input.control && input.shift &&
+        input.key.toLowerCase() === 'l') {
+      const list = await win.webContents.getPrintersAsync();
+      dialog.showMessageBox(win, {
+        type: 'info',
+        title: 'Installed printers',
+        message: 'Printer names:',
+        detail: list.map(p => p.name).join('\n') || 'No printers found'
+      });
+    }
+  });
+}
+
+ipcMain.handle('silent-print', (event, opts) => {
+  return new Promise((resolve) => {
+    let name = PRINTERS[opts.profile] || '';
+    if (!name || name.indexOf('PUT ') === 0) name = '';   // default printer
+
+    const options = {
+      silent: true,
+      printBackground: true,
+      margins: { marginType: 'none' },
+      pageSize: {
+        width: Math.round(opts.w * 25400),    // inches -> microns
+        height: Math.round(opts.h * 25400)
+      }
+    };
+    if (name) options.deviceName = name;
+
+    win.webContents.print(options, (success, reason) => {
+      // Preload shows the error once; returning the reason avoids a double dialog.
+      resolve(success ? true : { success: false, reason: (name || 'Windows default') + ': ' + reason });
+    });
+  });
+});
+
+ipcMain.on('refocus', () => {
+  if (!win) return;
+  win.blur();
+  win.focus();
+  win.webContents.focus();
+});
+const gotLock = app.requestSingleInstanceLock();
+if (!gotLock) {
   app.quit();
 } else {
-  let win = null;
-
-  function createWindow() {
-    win = new BrowserWindow({
-      width: 1440,
-      height: 900,
-      minWidth: 1000,
-      minHeight: 650,
-      backgroundColor: '#f3f4f6',
-      title: 'Board Maker',
-      icon: path.join(__dirname, 'build', 'icon.png'),
-      autoHideMenuBar: true,
-      webPreferences: {
-        preload: path.join(__dirname, 'preload.js'),
-        contextIsolation: true,
-        sandbox: true,
-        spellcheck: false,
-        webviewTag: false,
-        webSecurity: true,
-        allowRunningInsecureContent: false
-      }
-    });
-    win.loadFile(path.join(__dirname, 'app', 'index.html'));
-    // never open another window or leave the app (no browser, no internet)
-    win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
-    win.webContents.on('will-navigate', (e, url) => { if (url !== win.webContents.getURL()) e.preventDefault(); }); // a dropped file must never replace the app
-    win.on('closed', () => { win = null; });
-  }
-
   app.on('second-instance', () => {
-    if (win) { if (win.isMinimized()) win.restore(); win.focus(); }
+    if (win) {
+      if (win.isMinimized()) win.restore();
+      win.show();
+      win.focus();
+    }
   });
-
-  // silent print straight to the Windows default printer
-  ipcMain.on('print', (e, o) => {
-    const sizes = ['A3', 'A4', 'A5', 'A6'];
-    const pageSize = sizes.includes(o && o.pageSize) ? o.pageSize : 'A4';
-    e.sender.print({
-      silent: !(o && o.dialog),
-      printBackground: true,
-      pageSize,
-      landscape: !!(o && o.landscape),
-      margins: { marginType: 'none' }
-    }, (ok, reason) => {
-      if (!ok) console.error('Print failed:', reason);
-      if (!e.sender.isDestroyed()) e.sender.send('print-done', ok, reason || '');
-    });
-  });
-
-  app.whenReady().then(() => {
-    const ses = session.defaultSession;
-    // block every request that is not a local file / inline data
-    ses.webRequest.onBeforeRequest((details, cb) => cb({ cancel: !/^(file|data|blob|devtools):/i.test(details.url) }));
-    ses.setPermissionRequestHandler((wc, permission, cb) => cb(false));
-    ses.setPermissionCheckHandler(() => false);
-    Menu.setApplicationMenu(null);
-    createWindow();
-    app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
-  });
-
-  app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
+  app.whenReady().then(createWindow);
 }
+app.on('window-all-closed', () => app.quit());
