@@ -95,7 +95,7 @@ body.simple .adv{display:none!important}
 
 </style></head><body>
 <div id="app"><div id="side"><h1>Board Maker</h1>
-<div class="row"><button class="s" id="undo" disabled>↶ Undo</button><button class="s" id="reset">Reset</button><button class="s" id="help">? Help</button></div>
+<div class="row"><button class="s" id="undo" disabled>↶ Undo</button><button class="s" id="reset">Optimum reset</button><button class="s" id="help">? Help</button></div>
 <details open><summary>1 · Add your items</summary>
 <input id="file" type="file" accept=".csv,.txt,.xlsx" hidden>
 <div class="row"><button id="fb">📂 Choose file</button><button class="s" id="clr">Clear</button></div>
@@ -171,7 +171,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const PN={hd:'Header text',n:'Item name',a:'Arabic name',z:'Pack size',b:'Barcode',o:'Old price',p:'New price',om:'Old price mark',dv:'Divider line',bd:'Border (all tickets)',grid:'Whole grid (all tickets)'},TXT=new Set(['hd','n','a','z','o','p']);
 const F=[['bc','Barcode'],['n','Item name'],['a','Arabic name'],['z','Pack size'],['p','Price (old)'],['q','New price']],SEPS={comma:',',tab:'\t',semi:';',pipe:'|'};
 const HR={bc:/bar\s*-?code|^(code|ean|upc|sku|plu)$|item\s*code/i,a:/arab|عرب/i,q:/new|offer|promo|special|now|sale/i,p:/retail|price|old|regular|mrp|was/i,z:/size|pack|unit|weight/i,n:/desc|name|item|product|article/i};
-const mk=b=>({on:1,s:100,x:0,y:0,w:100,h:100,b,f:'',ow:0,sh:0,it:0,ls:0,af:'',bm:''}),DEF=()=>({m:[6,6,6,6],g:2,s:'none',w:.4,r:0,pd:2,on:'t',pg:0,x:'x',xt:1,xw:null,gr:[],dv:0,af:1,afw:0,ig:2,hl:'c',hs:'fill',bi:[0,0,0,0],P:{hd:mk(1),n:mk(1),a:mk(0),z:mk(0),b:mk(0),o:mk(1),p:mk(1)}});
+const mk=b=>({on:1,s:100,x:0,y:0,w:100,h:100,b,f:'',ow:0,sh:0,it:0,ls:0,af:'',bm:''}),DEF=()=>({m:[6,6,6,6],g:2,s:'none',w:.4,r:0,pd:2,on:'t',pg:0,x:'x',xt:1,xw:null,gr:[],dv:0,af:1,afw:0,ig:2,hl:'pl',hs:'fill',bi:[0,0,0,0],P:{hd:Object.assign(mk(1),{f:'Arial Black'}),n:Object.assign(mk(1),{f:'Arial Black'}),a:Object.assign(mk(1),{f:'Traditional Arabic'}),z:Object.assign(mk(1),{f:'Arial'}),b:Object.assign(mk(0),{bold:1,font:'Arial'}),o:Object.assign(mk(1),{f:'Impact'}),p:Object.assign(mk(1),{f:'Impact'})}});
 let T,test=0,PICS=[],HDRS=[{id:1,text:'AL ISTEQRAR HYPER MARKET'}],SELX=new Set(),MAP,last={items:[],h:0,map:{},R:[]},dr=null,tm,iv,st=document.createElement('style');document.head.appendChild(st);
 const key=()=>'bm_t_'+$('lay').value+($('im').value==='m'?'_m':''),sv=()=>{S.set(key(),JSON.stringify(T));S.set('bm_gr_'+$('lay').value,JSON.stringify(T.gr||[]))},r1=v=>Math.round(v*10)/10,cl=(v,a,b)=>Math.min(b,Math.max(a,v));
 function loadT(){T=DEF();try{const j=JSON.parse(S.get(key()));if(j){const P=T.P;Object.assign(T,j,{P});for(const k in j.P||{})Object.assign(P[k]||(P[k]=mk(0)),j.P[k])}}catch(e){}try{const g=JSON.parse(S.get('bm_gr_'+$('lay').value));if(Array.isArray(g))T.gr=g}catch(e){}ens()}
@@ -230,7 +230,7 @@ function render(){
  const pt=(k,c,h)=>{const q=P[k]||(P[k]=mk(0));return q.on&&h?`<div class="pt ${c}" data-k="${k}"${c==='hd'?' dir="auto"':''} style="--s:${q.s/100};--w:${q.w/100};--h:${q.h/100};--x:${q.x}mm;--y:${q.y}mm;${ts(k,q)}">${h}</div>`:''};
  const top=PICS.map(x=>pt('i'+x.id,'pic',`<img src="${x.src}">`)).join('')+HDRS.map(h=>pt(hkey(h.id),'hd',esc(h.text||''))).join('');
  const dvq=P.dv||(P.dv=mk(0)),dvh=T.dv?`<div class="dv" data-k="dv" style="--y:${dvq.y}mm;left:${T.bi[3]}mm;right:${T.bi[1]}mm;border-top:${Math.max(.2,+T.w||.4)}mm solid #000"><i class="hit"></i></div>`:'';
- const FLD=r=>{const nw=fmt(r.q),bmode=(P.b&&P.b.bm)||'';return{n:pt('n','n',esc(r.n||'')),a:pt('a','a',esc(r.a||'')),z:pt('z','z',esc(r.z||'')),b:bmode==='num'?pt('b','b bt',r.bc?`<span style="font-weight:${P.b.bold?'bold':'normal'};font-family:${P.b.font||'Arial'}">${esc(r.bc)}</span>`:''):pt('b','b',r.bc?`<svg data-bc="${esc(r.bc)}" data-bm="${bmode}" preserveAspectRatio="none"></svg>`:''),o:pt('o',oc,nw&&fmt(r.p)?`${cur} ${fmt(r.p)}${mkh}`:''),p:pt('p','p',`${cur} ${nw||fmt(r.p)}`)}};
+ const FLD=r=>{const nw=fmt(r.q),bmode=(P.b&&P.b.bm)||'';return{n:r.n?pt('n','n',esc(r.n)):'',a:r.a?pt('a','a',esc(r.a)):'',z:r.z?pt('z','z',esc(r.z)):'',b:bmode==='num'?pt('b','b bt',r.bc?`<span style="font-weight:${P.b.bold?'bold':'normal'};font-family:${P.b.font||'Arial'}">${esc(r.bc)}</span>`:''):pt('b','b',r.bc?`<svg data-bc="${esc(r.bc)}" data-bm="${bmode}" preserveAspectRatio="none"></svg>`:''),o:(nw&&fmt(r.p))?pt('o',oc,`${cur} ${fmt(r.p)}${mkh}`):'',p:(nw||fmt(r.p))?pt('p','p',`${cur} ${nw||fmt(r.p)}`):''}};
  const GL=(f,multi)=>{const used=new Set(),ln=[];T.gr.forEach(g=>{const ks=g.f.slice().sort((x,y)=>x.o-y.o).map(x=>x.k);ks.forEach(k=>used.add(k));const h=ks.map(k=>f[k]||'').join('');if(h)ln.push(`<div class="gr">${h}</div>`)});['n','a','z','b','o','p'].forEach(k=>{if(!used.has(k)&&f[k]&&!(multi&&k==='b'))ln.push(f[k])});return ln};
  st.textContent=`@page{size:${paper||'A4'} ${L?'landscape':'portrait'};margin:0}`;
  let out='';const pages=sm||test?1:Math.ceil(its.length/per);
@@ -298,7 +298,7 @@ function autoFit(){const cins=[...document.querySelectorAll('.cin')];cins.forEac
     let fx=1e9;blocks.forEach(b=>{fx=Math.min(fx,(box.w-b.gw*(b.its.length-1))/b.its.reduce((a,o)=>a+o.w,0))});if(!(fx>0))fx=1;
     let F=0,S=0;blocks.forEach(b=>{b.h=Math.max(...b.its.map(o=>o.h));b.sy=b.its.some(o=>o.m.y);if(b.sy)S+=b.h;else F+=b.h});
     const av=bh-gp*(n-1);let k=1,v=1;if(S>0&&av>F+4)k=(av-F)/S;else{v=Math.max(.05,Math.min(1,av/((F+S)||1)));k=v}
-    blocks.forEach(b=>{const f=b.sy?k:v;b.its.forEach(o=>{o.sx=o.m.x?fx:Math.min(1,fx);o.sy=o.m.y?f:Math.min(1,f)});b.H=Math.max(...b.its.map(o=>o.h*o.sy));b.W=b.its.reduce((a,o)=>a+o.w*o.sx,0)+b.gw*(b.its.length-1)});
+    blocks.forEach(b=>{let f=b.sy?k:v;if(b.its.some(o=>o.e.classList.contains('b')))f=Math.min(f,1.15);b.its.forEach(o=>{o.sx=o.m.x?fx:Math.min(1,fx);o.sy=o.m.y?f:Math.min(1,f)});b.H=Math.max(...b.its.map(o=>o.h*o.sy));b.W=b.its.reduce((a,o)=>a+o.w*o.sx,0)+b.gw*(b.its.length-1)});
     const tot=blocks.reduce((a,b)=>a+b.H,0)+gp*(n-1);let y=bt+Math.max(0,(bh-tot)/2);
     blocks.forEach(b=>{let x=box.l+(box.w-b.W)/2;const cy=y+b.H/2;b.its.forEach(o=>{const wc=o.w*o.sx;o.nx=x+wc/2;o.ny=cy;x+=wc+b.gw});y+=b.H+gp})}}
   /* ---- always keep every item inside the border (also when placed by hand) ---- */
@@ -459,10 +459,10 @@ const _ui=ui;ui=function(){_ui.apply(this,arguments);syncAfm()};
 q('afm').onchange=()=>{const v=q('afm').value;if(!T.af&&v!=='off'){resetZone(false);toast('Hand adjustments cleared so the automatic layout can work.')}q('af').checked=v!=='off';q('afw').checked=v==='w';q('af').dispatchEvent(new Event('input',{bubbles:true}))};
 syncAfm();
 /* ---- presets ---- */
-const PRE={board:{lay:'1,1,p,1',n:1,t:{s:'solid',on:'t',w:1.5,pd:4,ig:4,af:1,afw:0,hl:'c',hs:'fill',dv:1,pg:0,r:0}},
- two:{lay:'1,2,p,0',n:1,t:{s:'solid',on:'t',w:1.2,pd:3,ig:3,af:1,afw:0,hl:'c',hs:'fill',dv:1,pg:1,r:0}},
- land:{lay:'2,2,l,0',n:1,t:{s:'solid',on:'t',w:1,pd:3,ig:2,af:1,afw:0,hl:'c',hs:'fill',dv:1,pg:1,r:0}},
- list:{lay:'1,1,p,1',n:5,t:{s:'solid',on:'t',w:1,pd:3,ig:2,af:1,afw:0,hl:'c',hs:'fill',dv:1,pg:0,r:0}}};
+const PRE={board:{lay:'1,1,p,1',n:1,t:{s:'solid',on:'t',w:1.5,pd:4,ig:4,af:1,afw:0,hl:'pl',hs:'fill',dv:1,pg:0,r:0}},
+ two:{lay:'1,2,p,0',n:1,t:{s:'solid',on:'t',w:1.2,pd:3,ig:3,af:1,afw:0,hl:'pl',hs:'fill',dv:1,pg:1,r:0}},
+ land:{lay:'2,2,l,0',n:1,t:{s:'solid',on:'t',w:1,pd:3,ig:2,af:1,afw:0,hl:'pl',hs:'fill',dv:1,pg:1,r:0}},
+ list:{lay:'1,1,p,1',n:5,t:{s:'solid',on:'t',w:1,pd:3,ig:2,af:1,afw:0,hl:'pl',hs:'fill',dv:1,pg:0,r:0}}};
 document.querySelectorAll('.presets button').forEach(b=>b.onclick=()=>{const P=PRE[b.dataset.p];if(!P)return;
  q('lay').value=P.lay;layUI();setLay();q('ipb').value=P.n;q('im').value=P.n>1?'m':'1';if(P.n>1)q('rowsn').value=P.n;
  document.querySelectorAll('.presets button').forEach(x=>x.classList.toggle('on',x===b));
@@ -510,8 +510,8 @@ const HIST=[];let cur=null,hk=key();
 const markPre=()=>{const L0=q('lay').value,n=+q('ipb').value||1;document.querySelectorAll('.presets button').forEach(x=>{const P=PRE[x.dataset.p];x.classList.toggle('on',!!P&&P.lay===L0&&P.n===n)})};
 setInterval(()=>{markPre();if(!T||dr||HD)return;if(key()!==hk){hk=key();HIST.length=0;cur=null}const j=JSON.stringify(T);if(j===cur)return;if(cur!==null){HIST.push(cur);if(HIST.length>40)HIST.shift()}cur=j;q('undo').disabled=!HIST.length},500);
 q('undo').onclick=()=>{if(!HIST.length)return;const j=HIST.pop(),o=JSON.parse(j);S.set(key(),j);S.set('bm_gr_'+q('lay').value,JSON.stringify(o.gr||[]));loadT();ui();pui();render();cur=JSON.stringify(T);q('undo').disabled=!HIST.length};
-let rt;q('reset').onclick=()=>{const b=q('reset');if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to confirm';rt=setTimeout(()=>{delete b.dataset.arm;b.textContent='Reset'},3000);return}
- clearTimeout(rt);delete b.dataset.arm;b.textContent='Reset';S.set(key(),'');S.set('bm_gr_'+q('lay').value,'[]');loadT();ui();pui();render();{const L0=q('lay').value,n0=+q('ipb').value||1,pb=[...document.querySelectorAll('.presets button')].find(x=>{const P=PRE[x.dataset.p];return P&&P.lay===L0&&P.n===n0});if(pb)pb.click()}toast('Design reset')};
+let rt;q('reset').onclick=()=>{const b=q('reset');if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to confirm';rt=setTimeout(()=>{delete b.dataset.arm;b.textContent='Optimum reset'},3000);return}
+ clearTimeout(rt);delete b.dataset.arm;b.textContent='Optimum reset';S.set(key(),'');S.set('bm_gr_'+q('lay').value,'[]');loadT();ui();pui();render();{const L0=q('lay').value,n0=+q('ipb').value||1,pb=[...document.querySelectorAll('.presets button')].find(x=>{const P=PRE[x.dataset.p];return P&&P.lay===L0&&P.n===n0});if(pb)pb.click()}toast('Design reset')};
 /* ---- live warnings ---- */
 function warn(){if(!q('warn'))return;const w=[];let small=0,out=0,ov=0;
  document.querySelectorAll('.pt.n,.pt.p,.pt.o,.pt.hd,.pt.a,.pt.z').forEach(e=>{const r=e.getBoundingClientRect();if(r.height>0&&r.height/u<3.2)small++});
