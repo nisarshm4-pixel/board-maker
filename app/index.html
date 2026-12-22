@@ -21,7 +21,7 @@ button{cursor:pointer;background:var(--ac);color:#fff;border:0;font-weight:bold;
 #prev{overflow:auto;padding:14px}
 .page{position:relative;background:#fff;color:#000;margin:0 auto 14px;box-shadow:0 1px 6px #0004;display:grid;overflow:hidden}
 .page.setup::after{content:'';position:absolute;inset:var(--mt) var(--mr) var(--mb) var(--ml);outline:.35mm solid red;pointer-events:none}
-.frm{position:absolute;pointer-events:none}
+.frm{position:absolute;pointer-events:none;z-index:2}
 .cell{container-type:size;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;overflow:hidden;min-width:0}
 .cell.gd{border:.2mm dashed #ccc}
 .cin{flex:1 1 0;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;transform-origin:0 0}.lbd .cin{justify-content:flex-start;gap:1mm}
@@ -38,12 +38,12 @@ button{cursor:pointer;background:var(--ac);color:#fff;border:0;font-weight:bold;
 .board .pic img{max-height:calc(var(--s)*36cqh)}.board .n{font-size:calc(var(--s)*var(--f,1)*min(8cqh,7cqw))}.board .a{font-size:calc(var(--s)*var(--f,1)*min(7cqh,6cqw))}
 .board .p{font-size:calc(var(--s)*var(--f,1)*min(30cqh,14cqw))}.board .o{font-size:calc(var(--s)*var(--f,1)*min(8cqh,8cqw))}.board .b{height:calc(var(--s)*12cqh*var(--bns,1))}
 .lbd{justify-content:flex-start;gap:1mm}.lst{flex:1;min-height:0;width:100%;display:grid}
-.rw{container-type:size;display:grid;grid-template-columns:1fr 24% 28%;align-items:center;border-top:.3mm solid #000;min-width:0}
+.rw{container-type:size;display:grid;grid-template-columns:1fr 18% 26%;align-items:center;border-top:.3mm solid #000;min-width:0}
 .rc{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;height:100%;overflow:hidden}.rc.nm{align-items:flex-start;padding-left:2mm}
 .lbd .pic img{max-height:calc(var(--s)*16cqh)}.lbd .rw .n{font-size:calc(var(--s)*var(--f,1)*min(34cqh,4.2cqw))}.lbd .rw .a{font-size:calc(var(--s)*var(--f,1)*min(26cqh,3.2cqw))}.lbd .rw .z{font-size:calc(var(--s)*var(--f,1)*min(22cqh,3cqw))}.lbd .rw .o{font-size:calc(var(--s)*var(--f,1)*min(26cqh,4cqw))}.lbd .rw .p{font-size:calc(var(--s)*var(--f,1)*min(46cqh,8cqw))}
 .cs{height:.74em;height:calc(1cap*1.03);aspect-ratio:1.898;width:auto;display:inline-block;vertical-align:baseline;margin-right:.12em}
 .hr{margin:4px 0}.hr .hx{flex:0 0 38px;margin-top:0}
-.bx{position:absolute;pointer-events:none;box-sizing:border-box}
+.bx{position:absolute;pointer-events:none;box-sizing:border-box;z-index:2}
 .mk{position:absolute;left:50%;top:50%;width:calc(100% * var(--w,1) * var(--s,1));height:calc(100% * var(--h,1) * var(--s,1));transform:translate(-50%,-50%) translate(var(--x,0),var(--y,0));overflow:visible;pointer-events:none}
 .mk line{stroke:#000;stroke-width:var(--xw,.06em);vector-effect:non-scaling-stroke;fill:none}.mk line.hit{stroke:transparent;stroke-width:16px}.setup .mk line.hit{pointer-events:stroke}.mk.sel{outline:.4mm dashed #06f}
 .dv{position:absolute;height:0;transform:translateY(var(--y,0));z-index:1}.dv .hit{display:block;position:absolute;left:0;right:0;top:-7px;height:14px;pointer-events:none}.setup .dv .hit{pointer-events:auto;cursor:ns-resize}.dv.sel{outline:.4mm dashed #06f;outline-offset:.8mm}
@@ -104,7 +104,7 @@ body.simple .adv{display:none!important}
 <details><summary>Type or paste items</summary><textarea id="data" spellcheck="false" placeholder="barcode, name, Arabic name, size, price, new price"></textarea></details></details>
 <details open><summary>2 · Pick a design</summary>
 <label>Quick start – tap one</label><div class="presets"><button class="s" data-p="board">Big price board</button><button class="s" data-p="two">1×2 – 2 per page</button><button class="s" data-p="land">2×2 landscape – 4 per page</button><button class="s" data-p="list">Price list (5 per board)</button></div>
-<label>Style – tap one to try, then edit anything</label><div class="sty" id="sty"></div><div class="hint">A style changes the look only (border, lines, fonts). Your items, header text and pictures stay. It is remembered for each layout.</div>
+<label>Style – tap one to try, then edit anything</label><div class="sty" id="sty"></div><div class="hint">A style changes the look only (border, lines, fonts). Your items, header text and pictures stay. Fonts and Arabic on/off apply to all layouts; divider, border and arrangement are remembered separately for each layout.</div>
 <details><summary>Custom layout (optional)</summary>
 <div class="row"><div><label>Page (A4)</label><select id="lo"><option value="p">Portrait</option><option value="l">Landscape</option></select></div><div><label>Columns</label><input id="lc" type="number" min="1" max="100" step="1" value="1"></div><div><label>Rows</label><input id="lr" type="number" min="1" max="100" step="1" value="1"></div></div>
 <input id="lay" type="hidden" value="1,1,p,1"><div class="hint" id="lcount"></div>
@@ -127,7 +127,7 @@ body.simple .adv{display:none!important}
 <label>Gap between items (mm)</label><input id="igap" type="number" min="0" max="30" step="0.5" value="2">
 <label>Barcode</label><select id="bms"><option value="off">Hidden</option><option value="both">Bars + number</option><option value="num">Number only (no bars)</option><option value="bars">Bars only (no number)</option></select> <label>Barcode number size (%) – number only, bars stay same</label><input id="bns" type="number" min="50" max="300" step="10" value="100"> <label>Barcode number bold</label><input id="bnb" type="checkbox"> <label>Barcode number style</label><select id="bnf"><option value="Arial">Arial</option><option value="Helvetica">Helvetica</option><option value="Verdana">Verdana</option><option value="Times New Roman">Times New Roman</option><option value="Courier New">Courier New</option></select>
 <label>Border</label><div class="row"><select id="bs"><option value="none">None</option><option value="solid">solid</option><option value="dashed">dashed</option><option value="dotted">dotted</option><option value="double">double</option></select><select id="bon"><option value="t">Each ticket</option><option value="p">Whole page</option><option value="b">Both</option></select></div>
-<label class="ck"><input type="checkbox" id="dvon"> Divider line under the header</label>
+<label class="ck"><input type="checkbox" id="dvon"> Divider line under the header (this layout only)</label>
 <label class="ck"><input type="checkbox" id="pg"> Cut guides (dashed lines between tickets)</label>
 <label class="ck"><input type="checkbox" id="sm" checked> Edit view (shows one page; red line = print area)</label>
 <details><summary>Advanced options</summary><div class="hint">Click an item and drag it to move it. Hold Shift and click to select several items, then move, resize or change them together. Side squares stretch, corner squares resize keeping the shape. Border and Whole grid (pick them in the list) have a + to move them; drag the red print-area line to change margins. Gap and Line/Round/Space buttons sit on the first ticket – hold a button to repeat.</div>
@@ -171,14 +171,34 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const PN={hd:'Header text',n:'Item name',a:'Arabic name',z:'Pack size',b:'Barcode',o:'Old price',p:'New price',om:'Old price mark',dv:'Divider line',bd:'Border (all tickets)',grid:'Whole grid (all tickets)'},TXT=new Set(['hd','n','a','z','o','p']);
 const F=[['bc','Barcode'],['n','Item name'],['a','Arabic name'],['z','Pack size'],['p','Price (old)'],['q','New price']],SEPS={comma:',',tab:'\t',semi:';',pipe:'|'};
 const HR={bc:/bar\s*-?code|^(code|ean|upc|sku|plu)$|item\s*code/i,a:/arab|عرب/i,q:/new|offer|promo|special|now|sale/i,p:/retail|price|old|regular|mrp|was/i,z:/size|pack|unit|weight/i,n:/desc|name|item|product|article/i};
-const mk=b=>({on:1,s:100,x:0,y:0,w:100,h:100,b,f:'',ow:0,sh:0,it:0,ls:0,af:'',bm:''}),DEF=()=>({m:[6,6,6,6],g:2,s:'none',w:.4,r:0,pd:2,on:'t',pg:0,x:'x',xt:1,xw:null,gr:[],dv:0,af:1,afw:0,ig:2,hl:'pl',hs:'fill',bi:[0,0,0,0],P:{hd:Object.assign(mk(1),{f:'Arial Black'}),n:Object.assign(mk(1),{f:'Arial Black'}),a:Object.assign(mk(1),{f:'Traditional Arabic'}),z:Object.assign(mk(1),{f:'Arial'}),b:Object.assign(mk(0),{bold:1,font:'Arial'}),o:Object.assign(mk(1),{f:'Impact'}),p:Object.assign(mk(1),{f:'Impact'})}});
+const mk=b=>({on:1,s:100,x:0,y:0,w:100,h:100,b,f:'',ow:0,sh:0,it:0,ls:0,af:'',bm:''}),DEF=()=>({m:[6,6,6,6],g:2,s:'none',w:.4,r:4,pd:2,on:'t',pg:0,x:'x',xt:1,xw:null,gr:[],dv:0,af:1,afw:0,ig:2,hl:'pl',hs:'fill',bi:[0,0,0,0],P:{hd:Object.assign(mk(1),{f:'Arial Black'}),n:Object.assign(mk(1),{f:'Arial Black'}),a:Object.assign(mk(1),{f:'Traditional Arabic'}),z:Object.assign(mk(1),{f:'Arial'}),b:Object.assign(mk(0),{bold:1,font:'Arial'}),o:Object.assign(mk(0),{f:'Arial',s:85}),p:Object.assign(mk(1),{f:'Impact',s:100})}});
 let T,test=0,PICS=[],HDRS=[{id:1,text:'AL ISTEQRAR HYPER MARKET'}],SELX=new Set(),MAP,last={items:[],h:0,map:{},R:[]},dr=null,tm,iv,st=document.createElement('style');document.head.appendChild(st);
-const key=()=>'bm_t_'+$('lay').value+($('im').value==='m'?'_m':''),sv=()=>{S.set(key(),JSON.stringify(T));S.set('bm_gr_'+$('lay').value,JSON.stringify(T.gr||[]))},r1=v=>Math.round(v*10)/10,cl=(v,a,b)=>Math.min(b,Math.max(a,v));
-function loadT(){T=DEF();try{const j=JSON.parse(S.get(key()));if(j){const P=T.P;Object.assign(T,j,{P});for(const k in j.P||{})Object.assign(P[k]||(P[k]=mk(0)),j.P[k])}}catch(e){}try{const g=JSON.parse(S.get('bm_gr_'+$('lay').value));if(Array.isArray(g))T.gr=g}catch(e){}ens()}
+const key=()=>'bm_t_shared',oldKey=()=>'bm_t_'+$('lay').value+($('im').value==='m'?'_m':''),layId=()=>$('lay').value+($('im').value==='m'?'_m'+($('rowsn').value||5):''),posKey=()=>'bm_pos_'+layId();
+const posOf=t=>{const P={};for(const k in t.P||{}){const z=t.P[k];if(z)P[k]={x:z.x||0,y:z.y||0,w:z.w==null?100:z.w,h:z.h==null?100:z.h,s:z.s==null?100:z.s}}return{v:2,P,af:t.af,afw:t.afw,hl:t.hl,hs:t.hs,m:t.m,g:t.g,bi:t.bi,dv:t.dv,s:t.s,w:t.w,r:t.r,pd:t.pd,pg:t.pg,ig:t.ig,on:t.on}};
+const applyPos=(t,o)=>{if(!o)return;for(const k in o.P||{}){const z=t.P[k]||(t.P[k]=mk(0)),q=o.P[k];z.x=q.x||0;z.y=q.y||0;z.w=q.w==null?100:q.w;z.h=q.h==null?100:q.h;if(q.s!=null)z.s=q.s}if(o.af!=null)t.af=o.af;if(o.afw!=null)t.afw=o.afw;if(o.hl)t.hl=o.hl;if(Array.isArray(o.m))t.m=o.m.slice();if(o.g!=null)t.g=o.g;if(Array.isArray(o.bi))t.bi=o.bi.slice();['dv','s','w','r','pd','pg','ig','on','hs'].forEach(k=>{if(o[k]!=null)t[k]=o[k]})};
+const sv=()=>{S.set(key(),JSON.stringify(T));S.set('bm_gr_shared',JSON.stringify(T.gr||[]));S.set(posKey(),JSON.stringify(posOf(T)))},r1=v=>Math.round(v*10)/10,cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+let FV=0;
+function loadT(){T=DEF();FV=0;const sharedRaw=S.get(key()),sharedHad=!!sharedRaw;let migratedFrom=null;
+ try{if(sharedRaw===null){const cand=['bm_t_1,1,p,1',oldKey(),'bm_t_1,1,p,1_m','bm_t_1,2,p,0','bm_t_2,2,l,0'];for(const ck of cand){const v=S.get(ck);if(v){try{JSON.parse(v);S.set(key(),v);migratedFrom=ck;const gv=S.get('bm_gr_'+ck.slice(5).replace(/_m$/,''));if(gv&&S.get('bm_gr_shared')===null)S.set('bm_gr_shared',gv);break}catch(e){}}}}
+ const j=JSON.parse(S.get(key()));if(j){const P=T.P;Object.assign(T,j,{P});for(const k in j.P||{})Object.assign(P[k]||(P[k]=mk(0)),j.P[k])}}catch(e){}
+ try{const g=JSON.parse(S.get('bm_gr_shared'));if(Array.isArray(g))T.gr=g}catch(e){}
+ /* shared style is loaded above; now this layout's own hand positions */
+ let pos=null;try{pos=JSON.parse(S.get(posKey()))}catch(e){}
+ if(pos&&pos.P){applyPos(T,pos)}
+ else{FV=1;const isBig=$('lay').value==='1,1,p,1'&&$('im').value!=='m';
+  const defPos=Object.values(T.P||{}).every(z=>!z||((z.x||0)===0&&(z.y||0)===0&&(z.w==null||z.w===100)&&(z.h==null||z.h===100)));
+  let seeded=false;
+  if(isBig&&defPos&&sharedHad&&!S.get('bm_pos_bigseeded')){try{const ob=JSON.parse(S.get('bm_t_1,1,p,1'));if(ob&&ob.P&&!Object.values(ob.P).every(z=>!z||((z.x||0)===0&&(z.y||0)===0&&(z.w==null||z.w===100)&&(z.h==null||z.h===100)))){applyPos(T,posOf(Object.assign(DEF(),ob)));seeded=true}}catch(e){}S.set('bm_pos_bigseeded','1')}
+  if(!seeded&&!defPos){const storedId=(S.get('bm_lay')||'')+(S.get('bm_im')==='m'?'_m'+(S.get('bm_rowsn')||5):'');
+   if((sharedHad&&layId()===storedId)||(migratedFrom&&migratedFrom===oldKey()))seeded=true}
+  if(!seeded){Object.values(T.P||{}).forEach(z=>{if(z){z.x=0;z.y=0;z.w=100;z.h=100}});T.af=1;if(T.hl==='m')T.hl='pl'}
+  if(sharedHad||migratedFrom)sv()}
+ if(!S.get('bm_round167')){S.set('bm_round167','1');if((+T.r||0)<4){T.r=4;if(sharedHad||migratedFrom)sv()}}
+ ens()}
 let FR={cols:1,rows:1};
 function frameCss(i,j){const [bt,br2,bb,bl]=T.bi,[mt,mr,mb,ml]=T.m,g=T.g,c=FR.cols,r=FR.rows,gx=ml+mr+(c-1)*g,gy=mt+mb+(r-1)*g;return `left:calc(${ml}mm + ${i} * ((100% - ${gx}mm) / ${c} + ${g}mm) + ${bl}mm);top:calc(${mt}mm + ${j} * ((100% - ${gy}mm) / ${r} + ${g}mm) + ${bt}mm);width:max(1mm,calc((100% - ${gx}mm) / ${c} - ${bl+br2}mm));height:max(1mm,calc((100% - ${gy}mm) / ${r} - ${bt+bb}mm));border:${T.w}mm ${T.s} #000;border-radius:${T.r}mm`}
 const hkey=id=>id===1?'hd':'h'+id,saveH=()=>S.set('bm_hdrs',JSON.stringify(HDRS));
-const ens=()=>{PICS.forEach(x=>T.P['i'+x.id]||(T.P['i'+x.id]=mk(0)));HDRS.forEach(h=>T.P[hkey(h.id)]||(T.P[hkey(h.id)]=mk(1)));HDRS.forEach((h,i)=>{if(!i)return;const q=T.P[hkey(h.id)],a=T.P[hkey(HDRS[0].id)];if(q&&a&&Math.abs((q.x||0)-(a.x||0))<2&&Math.abs((q.y||0)-(a.y||0))<2)q.y=(a.y||0)+i*18});T.P.om||(T.P.om=mk(0));T.P.dv||(T.P.dv=mk(0));T.P.bd||(T.P.bd=mk(0));T.P.grid||(T.P.grid=mk(0));if(!Array.isArray(T.bi)||T.bi.length!=4||T.bi.some(v=>typeof v!=='number'||isNaN(v)))T.bi=[0,0,0,0];if(!Array.isArray(T.gr))T.gr=[];if(T.xw!=null&&(typeof T.xw!=='number'||isNaN(T.xw)))T.xw=null};
+const ens=()=>{PICS.forEach(x=>T.P['i'+x.id]||(T.P['i'+x.id]=mk(0)));HDRS.forEach(h=>T.P[hkey(h.id)]||(T.P[hkey(h.id)]=mk(1)));HDRS.forEach((h,i)=>{if(!i||T.hl==='m')return;const q=T.P[hkey(h.id)],a=T.P[hkey(HDRS[0].id)];if(q&&a&&Math.abs((q.x||0)-(a.x||0))<2&&Math.abs((q.y||0)-(a.y||0))<2)q.y=(a.y||0)+i*18});T.P.om||(T.P.om=mk(0));T.P.dv||(T.P.dv=mk(0));T.P.bd||(T.P.bd=mk(0));T.P.grid||(T.P.grid=mk(0));if(!Array.isArray(T.bi)||T.bi.length!=4||T.bi.some(v=>typeof v!=='number'||isNaN(v)))T.bi=[0,0,0,0];if(!Array.isArray(T.gr))T.gr=[];if(T.xw!=null&&(typeof T.xw!=='number'||isNaN(T.xw)))T.xw=null};
 function ui(){$('bs').value=T.s;$('bon').value=T.on;$('pg').checked=!!T.pg;$('xm').value=T.x;$('dvon').checked=!!T.dv;$('af').checked=!!T.af;$('afw').checked=!!T.afw;$('igap').value=T.ig==null?2:T.ig;if(T.xw!=null)$('mth').value=T.xw;grebuild();pui()}
 function pui(){const k=$('ps').value,q=T.P[k]||(T.P[k]=mk(0));$('pon').checked=!!q.on;$('pb').checked=!!q.b;$('pit').checked=!!q.it;$('psh').checked=!!q.sh;$('pf').value=q.f;$('pow').value=q.ow;$('pls').value=q.ls;$('paf').value=q.af||'';$('afrow').style.display=(k==='bd'||k==='grid'||k==='dv')?'none':'';$('txt').style.display=(TXT.has(k)||/^h\d+$/.test(k)||(k==='b'&&T.P.b.bm==='num'))?'':'none';$('pon').closest('.row').style.display=(k==='bd'||k==='grid'||k==='dv')?'none':''}
 function rd(e){const id=e&&e.target?e.target.id:'';T.s=$('bs').value;T.on=$('bon').value;T.pg=$('pg').checked?1:0;T.x=$('xm').value;T.dv=$('dvon').checked?1:0;T.af=$('af').checked?1:0;T.afw=$('afw').checked?1:0;T.ig=Math.min(30,Math.max(0,+$('igap').value||0));
@@ -203,13 +223,13 @@ async function xl(buf){if(typeof DecompressionStream==='undefined')throw Error('
  if(wb){const s0=xd(wb).getElementsByTagName('sheet')[0],rid=s0&&(s0.getAttribute('r:id')||s0.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')),rl=await zr(z,'xl/_rels/workbook.xml.rels');if(rl&&rid)[...xd(rl).getElementsByTagName('Relationship')].forEach(r=>{if(r.getAttribute('Id')===rid){const t=r.getAttribute('Target');path=t[0]==='/'?t.slice(1):'xl/'+t}})}
  const sx=await zr(z,path);if(!sx)throw Error('No worksheet found');const rows=[];
  [...xd(sx).getElementsByTagName('row')].forEach(re=>{const row=[];let any=0;[...re.getElementsByTagName('c')].forEach(c=>{const t=c.getAttribute('t'),ref=c.getAttribute('r'),i=ref?ci(ref):row.length,v=c.getElementsByTagName('v')[0],val=t==='s'?(v?sh[+v.textContent]||'':''):t==='inlineStr'?c.textContent:v?(t==='str'||t==='e'||t==='b'?v.textContent:tn(v.textContent)):'';while(row.length<i)row.push('');row[i]=val;if(String(val).trim())any=1});if(any)rows.push(row)});return rows}
-let fname='',lastSaved=null;const say=(t,c)=>{$('stat').textContent=t;$('stat').className=c||''};
+let fname='',lastSaved=null,HASBC=false;const say=(t,c)=>{$('stat').textContent=t;$('stat').className=c||''};
 $('fb').onclick=()=>$('file').click();
 $('file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>30e6)return say('File is too large (over 30 MB).','bad');if(/\.xls$/i.test(f.name))return say('Old .xls is not supported – save as .xlsx or CSV.','bad');fname=f.name;const r=new FileReader();
  if(/\.xlsx$/i.test(f.name)){r.onload=()=>xl(r.result).then(R=>{S.set('bm_sep','auto');$('data').value=R.map(x=>x.map(c=>String(c).replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n');S.set('bm_mapset','');SELX.clear();render()}).catch(er=>say('Excel error: '+er.message,'bad'));r.readAsArrayBuffer(f)}
  else{r.onload=()=>{$('data').value=r.result;S.set('bm_mapset','');SELX.clear();render()};r.readAsText(f)}};
 /* ---------- columns modal ---------- */
-function mrender(){const p=parse(),R=p.R,nc=Math.min(999,Math.max(8,...R.slice(0,50).map(r=>r.length))),L=i=>i+1;
+function mrender(){const p=parse(),R=p.R,nc=Math.min(999,R.reduce((m,r)=>Math.max(m,r.length),8)),L=i=>i+1;
 
  $('mgrid').innerHTML=F.map(([k,n])=>`<label>${n}<input type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="none" data-k="${k}" value="${p.map[k]>=0?p.map[k]+1:''}"></label>`).join('');$('sep').value=S.get('bm_sep')||'auto';
  $('mt').innerHTML='<table><tr>'+Array.from({length:nc},(_,i)=>`<th>${L(i)}</th>`).join('')+'</tr>'+R.map((r,ri)=>`<tr${ri==0&&p.h?' style="opacity:.5"':''}>`+Array.from({length:nc},(_,i)=>`<td>${esc(r[i]||'')}</td>`).join('')+'</tr>').join('')+'</table>';
@@ -223,7 +243,7 @@ const SAMPLE_TXT='6281000000011,Almond USA,,,5.500,4.390\n6281000000028,Cashew P
 function render(){
  ['lay','im','cm','cur','rowsn','cd','ccur'].forEach(f=>S.set('bm_'+f,$(f).value));if($('data').value!==lastSaved){lastSaved=$('data').value;S.set('bm_data',lastSaved)}
  const [cols,rows,ori,board,paper]=$('lay').value.split(','),PS={A3:[297,420],A4:[210,297],A5:[148,210],A6:[105,148]}[paper]||[210,297],LS=$('im').value==='m',N=cl(+$('rowsn').value||5,1,30),L=ori==='l',W=L?PS[1]:PS[0],H=L?PS[0]:PS[1],sm=$('sm').checked&&!test,per=cols*rows*(LS?N:1),p=test?null:parse(),al=p?p.items:[],sel=al.filter((_,i)=>!SELX.has(i)),its=al.length&&!(sm&&!sel.length)?sel:[],cur=$('cm').value==='s'?`<img class="cs" src="${OMV[1][1]}">`:esc($('cur').value);
- $('rowsw').hidden=!LS;
+ $('rowsw').hidden=!LS;HASBC=al.some(r=>r.bc);
  if(p){say(al.length?`${sel.length} of ${al.length} items selected${fname?' from '+fname:''} · ${Math.ceil(sel.length/per)} pages`+(p.h?' · title row skipped':''):$('data').value.trim()?'No items found – check “Columns & separator”.':'No items yet. Choose a file.',al.length?'ok':$('data').value.trim()?'bad':'');$('selb').textContent=al.length?`Choose items… (${sel.length}/${al.length})`:'Choose items…'}
  const [mt,mr,mb,ml]=T.m,bd=`${T.w}mm ${T.s} #000`,B=T.s!=='none',cb=B&&T.on!=='p',P=T.P,oc='o',om=P.om||(P.om=mk(0)),mkh=om.on?`<svg class="mk" data-k="om" viewBox="0 0 100 100" preserveAspectRatio="none" style="--s:${om.s/100};--w:${om.w/100};--h:${om.h/100};--x:${om.x}mm;--y:${om.y}mm">${T.x==='l'?'<line x1="0" y1="50" x2="100" y2="50"/>':'<line x1="0" y1="100" x2="100" y2="0"/><line x1="0" y1="0" x2="100" y2="100"/>'}${sm?(T.x==='l'?'<line class="hit" x1="0" y1="50" x2="100" y2="50"/>':'<line class="hit" x1="0" y1="100" x2="100" y2="0"/><line class="hit" x1="0" y1="0" x2="100" y2="100"/>'):''}</svg>`:'';
  const ts=(k,q)=>/^(b|i\d+)$/.test(k)&&!(k==='b'&&q.bm==='num')?'':`font-weight:${q.b?'bold':'normal'};font-style:${q.it?'italic':'normal'};${q.f?`font-family:${q.f};`:''}letter-spacing:${q.ls}mm;color:#000;`+(q.ow?`-webkit-text-stroke:${q.ow}mm #000;paint-order:stroke fill;`:'')+(q.sh?'text-shadow:.5mm .5mm .8mm #0008;':'');
@@ -237,7 +257,7 @@ function render(){
  for(let i=0;i<pages;i++){
   out+=`<div class="page ${board==1?'board':''} ${sm?'setup':''} ${T.pg?'pg':''}" style="--mt:${mt}mm;--mr:${mr}mm;--mb:${mb}mm;--ml:${ml}mm;width:${W}mm;height:calc(${H}mm - 1mm);--ph:${H}mm;padding:${mt}mm ${mr}mm ${mb}mm ${ml}mm;gap:${T.g}mm;grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr)">`;FR={cols:+cols,rows:+rows};const cutH=n=>{if(!T.pg)return'';const cu=Math.min(+cols,n),ru=Math.ceil(n/cols),g=T.g,gx=ml+mr+(cols-1)*g,gy=mt+mb+(rows-1)*g;let o='';for(let k=1;k<cu;k++)o+=`<div class="cut v" style="left:calc(${ml}mm + ${k} * ((100% - ${gx}mm) / ${cols} + ${g}mm) - ${g/2}mm);top:${Math.max(0,mt-4)}mm;bottom:${Math.max(0,mb-4)}mm"></div>`;for(let k=1;k<ru;k++)o+=`<div class="cut hz" style="top:calc(${mt}mm + ${k} * ((100% - ${gy}mm) / ${rows} + ${g}mm) - ${g/2}mm);left:${Math.max(0,ml-4)}mm;right:${Math.max(0,mr-4)}mm"></div>`;return o};const frame=idx=>`<div class="bx" data-i="${idx%cols}" data-j="${(idx/cols)|0}" style="${frameCss(idx%cols,(idx/cols)|0)}"></div>`;
   if(B&&T.on!=='t')out+=`<div class="frm" style="inset:${mt}mm ${mr}mm ${mb}mm ${ml}mm;border:${bd};border-radius:${T.r}mm"></div>`;
-  const ch2=its.slice(i*per,i*per+per),cs=`<div class="cell ${LS?'lbd ':''}${cb?'':'gd'}" style="padding:${T.pd}mm"><div class="cin">`;
+  const ch2=its.slice(i*per,i*per+per),cs=`<div class="cell ${LS?'lbd ':''}${cb?'':'gd'}" style="padding:${T.pd}mm;border-radius:${cb?T.r:0}mm;overflow:hidden"><div class="cin">`;
   out+=cutH(LS?Math.ceil(ch2.length/N):ch2.length);
   if(LS)for(let c=0;c<cols*rows;c++){const g=ch2.slice(c*N,c*N+N);if(!g.length)break;out+=(cb?frame(c):'')+cs+top+dvh+`<div class="lst" style="grid-template-rows:repeat(${N},1fr)">`+g.map(r=>{const f=FLD(r);if(!T.gr.length)return`<div class="rw"><div class="rc nm">${f.n}${f.a}${f.z}</div><div class="rc">${f.o}</div><div class="rc">${f.p}</div></div>`;const ln=GL(f,true);return`<div class="rw gi" style="--L:${Math.max(1,ln.length)}">${ln.join('')}</div>`}).join('')+'</div></div></div>'}
   else ch2.forEach((r,idx)=>{out+=(cb?frame(idx):'')+cs+top+dvh+GL(FLD(r),false).join('')+'</div></div>'});
@@ -277,9 +297,9 @@ function autoFit(){const cins=[...document.querySelectorAll('.cin')];cins.forEac
   /* ---- header zone: its own layout and size ---- */
   let hb=box.t;
   if(hd.length){
-   if(T.hl==='m'||isList){hb=Math.max(...hd.map(o=>o.cy+o.h/2))}
+   if(T.hl==='m'){hb=Math.max(...hd.map(o=>o.cy+o.h/2))}
    else{
-    const pics=hd.filter(o=>o.e.classList.contains('pic')),txt=hd.filter(o=>!o.e.classList.contains('pic')),lg=gp/2,fill=T.hs!=='keep'&&!!T.af,maxH=box.h*.45;
+    const pics=hd.filter(o=>o.e.classList.contains('pic')),txt=hd.filter(o=>!o.e.classList.contains('pic')),lg=gp/2,fill=T.hs!=='keep'&&!!T.af,maxH=box.h*(isList?.22:.45);
     const sum=(a,k)=>a.reduce((s,o)=>s+o[k],0);
     if((T.hl==='pl'||T.hl==='pr')&&pics.length&&txt.length){
      const pw=sum(pics,'w')+lg*(pics.length-1),ph=Math.max(...pics.map(o=>o.h)),tw=Math.max(...txt.map(o=>o.w)),th=sum(txt,'h')+lg*(txt.length-1);
@@ -299,8 +319,25 @@ function autoFit(){const cins=[...document.querySelectorAll('.cin')];cins.forEac
     let F=0,S=0;blocks.forEach(b=>{b.h=Math.max(...b.its.map(o=>o.h));b.sy=b.its.some(o=>o.m.y);if(b.sy)S+=b.h;else F+=b.h});
     const av=bh-gp*(n-1);let k=1,v=1;if(S>0&&av>F+4)k=(av-F)/S;else{v=Math.max(.05,Math.min(1,av/((F+S)||1)));k=v}
     blocks.forEach(b=>{let f=b.sy?k:v;if(b.its.some(o=>o.e.classList.contains('b')))f=Math.min(f,1.15);b.its.forEach(o=>{o.sx=o.m.x?fx:Math.min(1,fx);o.sy=o.m.y?f:Math.min(1,f)});b.H=Math.max(...b.its.map(o=>o.h*o.sy));b.W=b.its.reduce((a,o)=>a+o.w*o.sx,0)+b.gw*(b.its.length-1)});
-    const tot=blocks.reduce((a,b)=>a+b.H,0)+gp*(n-1);let y=bt+Math.max(0,(bh-tot)/2);
+    let tot=blocks.reduce((a,b)=>a+b.H,0)+gp*(n-1);if(tot>bh&&tot>gp*(n-1)){const vf=Math.max(.05,(bh-gp*(n-1))/(tot-gp*(n-1)));blocks.forEach(b=>{b.H*=vf;b.its.forEach(o=>o.sy*=vf)});tot=bh}let y=bt+Math.max(0,(bh-tot)/2);
     blocks.forEach(b=>{let x=box.l+(box.w-b.W)/2;const cy=y+b.H/2;b.its.forEach(o=>{const wc=o.w*o.sx;o.nx=x+wc/2;o.ny=cy;x+=wc+b.gw});y+=b.H+gp})}}
+  /* ---- Show unticked in manual layout: close the gap, below lines move up like a missing line.
+     Stored hand positions are not changed, so ticking Show back restores the arrangement exactly. ---- */
+  if(!T.af&&!isList&&bd.length&&(['n','a','z','o','p'].some(k=>T.P[k]&&!T.P[k].on)||(HASBC&&T.P.b&&!T.P.b.on))){
+   const rows=[];bd.slice().sort((a,b)=>(a.ny-a.h/2)-(b.ny-b.h/2)).forEach(o=>{const t=o.ny-o.h/2,b=o.ny+o.h/2,r=rows.find(r=>t<r.b-1&&b>r.t+1);if(r){r.its.push(o);r.t=Math.min(r.t,t);r.b=Math.max(r.b,b)}else rows.push({t,b,its:[o]})});
+   rows.sort((a,b)=>a.t-b.t);let y=rows[0].t;rows.forEach(r=>{const dy=y-r.t;r.its.forEach(o=>o.ny+=dy);y+=r.b-r.t+gp})}
+  /* ---- never overlap: keep line order, push later lines down, shrink only if needed ---- */
+  if(all.length>1){
+   const ord=o=>isHd(o.e)?0:({n:1,a:2,z:3,b:4,o:5,p:6}[o.e.dataset.k]||7);
+   all.forEach(o=>{const W=o.w*o.sx,H=o.h*o.sy;if(W>box.w+.5||H>box.h+.5){const s2=Math.min(box.w/W,box.h/H);o.sx*=s2;o.sy*=s2}});
+   const lst=isList?c.querySelector(':scope > .lst'):null,lim=lst?Math.min(box.t+box.h,lst.getBoundingClientRect().top):box.t+box.h;
+   const seq=all.slice().sort((a,b)=>ord(a)-ord(b)||a.ny-b.ny||a.nx-b.nx),gap=Math.min(Math.max(gp*.35,1),8),placed=[];
+   seq.forEach(o=>{const W=o.w*o.sx,H=o.h*o.sy;let guard=0;
+    o.nx=Math.min(Math.max(o.nx,box.l+W/2),box.l+box.w-W/2);
+    while(guard++<80){const hit=placed.find(q=>Math.abs(o.nx-q.nx)<(W+q.w*q.sx)/2-1&&Math.abs(o.ny-q.ny)<(H+q.h*q.sy)/2-1);if(!hit)break;o.ny=hit.ny+hit.h*hit.sy/2+gap+H/2}
+    placed.push(o)});
+   const top=Math.min(...seq.map(o=>o.ny-o.h*o.sy/2)),bot=Math.max(...seq.map(o=>o.ny+o.h*o.sy/2));
+   if(bot>lim+.5||top<box.t-.5){const span=Math.max(1,bot-top),avail=Math.max(8,lim-box.t),f=Math.min(1,avail/span),y0=box.t+Math.max(0,Math.min(top-box.t,avail-span*f));seq.forEach(o=>{o.ny=y0+(o.ny-top)*f;o.sy*=f})}}
   /* ---- always keep every item inside the border (also when placed by hand) ---- */
   all.forEach(o=>{let W=o.w*o.sx,H=o.h*o.sy;if(W>box.w+.5||H>box.h+.5){const s2=Math.min(box.w/W,box.h/H);o.sx*=s2;o.sy*=s2;W*=s2;H*=s2}
    o.nx=Math.min(Math.max(o.nx,box.l+W/2),box.l+box.w-W/2);o.ny=Math.min(Math.max(o.ny,box.t+H/2),box.t+box.h-H/2);
@@ -426,7 +463,7 @@ let MODELS={};
 const mshot=()=>({lay:$('lay').value,im:$('im').value,rowsn:$('rowsn').value,cur:$('cur').value,cm:$('cm').value,cd:$('cd').value,ccur:$('ccur').value,hdrs:JSON.parse(JSON.stringify(HDRS)),T:JSON.parse(JSON.stringify(T)),pics:JSON.parse(JSON.stringify(PICS))}),mmsg=t=>$('mmsg').textContent=t;
 function mput(){try{localStorage.setItem('bm_models',JSON.stringify(MODELS));return true}catch(e){mmsg('Could not save – browser storage is full. Delete a model or use smaller pictures.');return false}}
 function mrebuild(sel){$('mdl').innerHTML='<option value="">— Choose a saved model —</option>'+Object.keys(MODELS).sort().map(n=>`<option>${esc(n)}</option>`).join('');$('mdl').value=sel&&MODELS[sel]?sel:'';S.set('bm_curmodel',$('mdl').value)}
-function mload(n){const m=MODELS[n];if(!m)return;$('lay').value=m.lay;layUI();setLay();$('im').value=m.im;$('rowsn').value=m.rowsn;ipbSync();if(m.cd){$('cd').value=m.cd;$('ccur').value=m.ccur||''}else{$('cd').value=(m.cm==='s')?'s':(['R.O','OMR'].includes(m.cur)?m.cur:'c');$('ccur').value=m.cur||''}curSync();HDRS=Array.isArray(m.hdrs)&&m.hdrs.length?JSON.parse(JSON.stringify(m.hdrs)):[m.h1,m.h2].filter(Boolean).map((t,i)=>({id:i+1,text:t}));if(!HDRS.length)HDRS=[{id:1,text:''}];saveH();hrebuild();PICS=JSON.parse(JSON.stringify(m.pics));savePics();S.set(key(),JSON.stringify(m.T));S.set('bm_gr_'+$('lay').value,JSON.stringify(m.T.gr||[]));loadT();rebuildPS();ui();render();mmsg(`Loaded “${n}”. Edit it, then press Save changes or Save as new.`)}
+function mload(n){const m=MODELS[n];if(!m)return;$('lay').value=m.lay;layUI();setLay();$('im').value=m.im;$('rowsn').value=m.rowsn;ipbSync();if(m.cd){$('cd').value=m.cd;$('ccur').value=m.ccur||''}else{$('cd').value=(m.cm==='s')?'s':(['R.O','OMR'].includes(m.cur)?m.cur:'c');$('ccur').value=m.cur||''}curSync();HDRS=Array.isArray(m.hdrs)&&m.hdrs.length?JSON.parse(JSON.stringify(m.hdrs)):[m.h1,m.h2].filter(Boolean).map((t,i)=>({id:i+1,text:t}));if(!HDRS.length)HDRS=[{id:1,text:''}];saveH();hrebuild();PICS=JSON.parse(JSON.stringify(m.pics));savePics();S.set(key(),JSON.stringify(m.T));S.set('bm_gr_shared',JSON.stringify(m.T.gr||[]));S.set(posKey(),JSON.stringify(posOf(m.T)));loadT();rebuildPS();ui();render();mmsg(`Loaded “${n}”. Edit it, then press Save changes or Save as new.`)}
 $('mdl').onchange=()=>{const n=$('mdl').value;S.set('bm_curmodel',n);if(n)mload(n)};
 $('mnew').onclick=()=>{const n=$('mname').value.trim();if(!n)return mmsg('Type a name for the new model first.');if(MODELS[n])return mmsg('That name is already used – choose another name, or select it and press Save changes.');MODELS[n]=mshot();if(mput()){mrebuild(n);$('mname').value='';mmsg(`Saved new model “${n}”.`)}else delete MODELS[n]};
 $('msv').onclick=()=>{const n=$('mdl').value;if(!n)return mmsg('Choose a model first, or type a name and press Save as new.');const o=MODELS[n];MODELS[n]=mshot();if(mput())mmsg(`Saved changes to “${n}”.`);else MODELS[n]=o};
@@ -459,29 +496,29 @@ const _ui=ui;ui=function(){_ui.apply(this,arguments);syncAfm()};
 q('afm').onchange=()=>{const v=q('afm').value;if(!T.af&&v!=='off'){resetZone(false);toast('Hand adjustments cleared so the automatic layout can work.')}q('af').checked=v!=='off';q('afw').checked=v==='w';q('af').dispatchEvent(new Event('input',{bubbles:true}))};
 syncAfm();
 /* ---- presets ---- */
-const PRE={board:{lay:'1,1,p,1',n:1,t:{s:'solid',on:'t',w:1.5,pd:4,ig:4,af:1,afw:0,hl:'pl',hs:'fill',dv:1,pg:0,r:0}},
- two:{lay:'1,2,p,0',n:1,t:{s:'solid',on:'t',w:1.2,pd:3,ig:3,af:1,afw:0,hl:'pl',hs:'fill',dv:1,pg:1,r:0}},
- land:{lay:'2,2,l,0',n:1,t:{s:'solid',on:'t',w:1,pd:3,ig:2,af:1,afw:0,hl:'pl',hs:'fill',dv:1,pg:1,r:0}},
- list:{lay:'1,1,p,1',n:5,t:{s:'solid',on:'t',w:1,pd:3,ig:2,af:1,afw:0,hl:'pl',hs:'fill',dv:1,pg:0,r:0}}};
+const PRE={board:{lay:'1,1,p,1',n:1,t:{s:'solid',on:'t',w:1.5,pd:4,ig:4,af:1,afw:0,hl:'pl',hs:'fill',dv:0,pg:0,r:4}},
+ two:{lay:'1,2,p,0',n:1,t:{s:'solid',on:'t',w:1.2,pd:3,ig:3,af:1,afw:0,hl:'pl',hs:'fill',dv:0,pg:1,r:4}},
+ land:{lay:'2,2,l,0',n:1,t:{s:'solid',on:'t',w:1,pd:3,ig:2,af:1,afw:0,hl:'pl',hs:'fill',dv:0,pg:1,r:4}},
+ list:{lay:'1,1,p,1',n:5,t:{s:'solid',on:'t',w:1,pd:3,ig:2,af:1,afw:0,hl:'pl',hs:'fill',dv:0,pg:0,r:4}}};
 document.querySelectorAll('.presets button').forEach(b=>b.onclick=()=>{const P=PRE[b.dataset.p];if(!P)return;
  q('lay').value=P.lay;layUI();setLay();q('ipb').value=P.n;q('im').value=P.n>1?'m':'1';if(P.n>1)q('rowsn').value=P.n;
  document.querySelectorAll('.presets button').forEach(x=>x.classList.toggle('on',x===b));
- const had=!!S.get(key());loadT();if(!had){Object.assign(T,P.t);Object.keys(T.P).forEach(k=>{const z=T.P[k];if(z&&k!=='dv'&&k!=='om'){z.x=0;z.y=0;z.w=100;z.h=100;z.af=''}})}sv();ui();pui();render();const bn=(b.querySelector('b')||b).textContent;toast(had?'Your saved settings for this layout are back: '+bn:'Design applied: '+bn)});
+ const had=!!S.get(key());loadT();if(!had){Object.assign(T,P.t);Object.keys(T.P).forEach(k=>{const z=T.P[k];if(z&&k!=='dv'&&k!=='om'){z.x=0;z.y=0;z.w=100;z.h=100;z.af=''}})}sv();ui();pui();render();const bn=(b.querySelector('b')||b).textContent;toast(!had?'Design applied: '+bn:FV?'Same style, scaled to fit: '+bn:'Your saved arrangement: '+bn)});
 /* ---- ready-made styles ---- */
 const STY=[
- {id:'classic',n:'Classic',s:'solid',w:1.2,r:0,pd:3,dv:1,ig:3,pg:0,f:{hd:'Arial Black',n:'Arial Black',a:'Traditional Arabic',z:'Arial',o:'Impact',p:'Impact'},b:{a:1,z:1}},
- {id:'bold',n:'Bold frame',s:'solid',w:2.8,r:0,pd:4,dv:1,ig:3,pg:0,f:{hd:'Arial Black',n:'Arial Black',a:'Simplified Arabic',z:'Arial Black',o:'Impact',p:'Impact'},b:{a:1,z:1},ow:{p:.3}},
- {id:'round',n:'Soft round',s:'solid',w:1.5,r:6,pd:4,dv:0,ig:3,pg:0,f:{hd:'Trebuchet MS',n:'Trebuchet MS',a:'Simplified Arabic',z:'Trebuchet MS',o:'Trebuchet MS',p:'Impact'},b:{a:1,z:0}},
- {id:'double',n:'Double line',s:'double',w:2.4,r:0,pd:4,dv:1,ig:3,pg:0,f:{hd:'Georgia',n:'Georgia',a:'Traditional Arabic',z:'Georgia',o:'Georgia',p:'Georgia'},b:{a:1,z:0}},
- {id:'dash',n:'Cut-out',s:'dashed',w:1.2,r:3,pd:3,dv:0,ig:3,pg:1,f:{hd:'Verdana',n:'Verdana',a:'Simplified Arabic',z:'Verdana',o:'Verdana',p:'Arial Black'},b:{a:1,z:0}},
- {id:'min',n:'Clean minimal',s:'none',w:.4,r:0,pd:2,dv:0,ig:3,pg:0,f:{hd:'Segoe UI',n:'Segoe UI',a:'Segoe UI',z:'Segoe UI',o:'Segoe UI',p:'Arial Black'},b:{a:0,z:0,o:0}},
- {id:'shout',n:'Price shout',s:'solid',w:2,r:2,pd:3,dv:1,ig:3,pg:0,f:{hd:'Arial Black',n:'Arial Black',a:'Simplified Arabic',z:'Arial',o:'Impact',p:'Impact'},b:{a:1,z:1},ow:{p:.5},sh:{p:1}},
- {id:'receipt',n:'Receipt',s:'dotted',w:1.6,r:0,pd:3,dv:1,ig:3,pg:0,f:{hd:'Courier New',n:'Courier New',a:'Simplified Arabic',z:'Courier New',o:'Courier New',p:'Courier New'},b:{a:1,z:1}}
+ {id:'classic',n:'Classic',s:'solid',w:1.2,r:4,pd:3,dv:1,ig:3,pg:0,f:{hd:'Arial Black',n:'Arial Black',a:'Traditional Arabic',z:'Arial',o:'Arial',p:'Impact'},b:{a:1,z:1,o:0},sz:{o:85,p:100}},
+ {id:'bold',n:'Bold frame',s:'solid',w:2.8,r:4,pd:4,dv:1,ig:3,pg:0,f:{hd:'Arial Black',n:'Arial Black',a:'Simplified Arabic',z:'Arial Black',o:'Arial',p:'Impact'},b:{a:1,z:1,o:0},sz:{o:85,p:100},ow:{p:.3}},
+ {id:'round',n:'Soft round',s:'solid',w:1.5,r:6,pd:4,dv:0,ig:3,pg:0,f:{hd:'Trebuchet MS',n:'Trebuchet MS',a:'Simplified Arabic',z:'Trebuchet MS',o:'Trebuchet MS',p:'Impact'},b:{a:1,z:0,o:0},sz:{o:85,p:100}},
+ {id:'double',n:'Double line',s:'double',w:2.4,r:4,pd:4,dv:1,ig:3,pg:0,f:{hd:'Georgia',n:'Georgia',a:'Traditional Arabic',z:'Georgia',o:'Georgia',p:'Georgia'},b:{a:1,z:0,o:0},sz:{o:85,p:100}},
+ {id:'dash',n:'Cut-out',s:'dashed',w:1.2,r:4,pd:3,dv:0,ig:3,pg:1,f:{hd:'Verdana',n:'Verdana',a:'Simplified Arabic',z:'Verdana',o:'Verdana',p:'Arial Black'},b:{a:1,z:0,o:0},sz:{o:85,p:100}},
+ {id:'min',n:'Clean minimal',s:'none',w:.4,r:4,pd:2,dv:0,ig:3,pg:0,f:{hd:'Segoe UI',n:'Segoe UI',a:'Segoe UI',z:'Segoe UI',o:'Segoe UI',p:'Arial Black'},b:{a:0,z:0,o:0},sz:{o:85,p:100}},
+ {id:'shout',n:'Price shout',s:'solid',w:2,r:4,pd:3,dv:1,ig:3,pg:0,f:{hd:'Arial Black',n:'Arial Black',a:'Simplified Arabic',z:'Arial',o:'Arial',p:'Impact'},b:{a:1,z:1,o:0},sz:{o:85,p:100},ow:{p:.5},sh:{p:1}},
+ {id:'receipt',n:'Receipt',s:'dotted',w:1.6,r:4,pd:3,dv:1,ig:3,pg:0,f:{hd:'Courier New',n:'Courier New',a:'Simplified Arabic',z:'Courier New',o:'Courier New',p:'Courier New'},b:{a:1,z:1,o:0},sz:{o:85,p:100}}
 ];
 const stySw=d=>{const bw=d.s==='double'?5:Math.max(1,Math.min(4,Math.round(d.w*1.5))),f=k=>"font-family:'"+d.f[k]+"'";return `<button data-st="${d.id}" title="${d.n}"><div class="sw" style="border:${d.s==='none'?'1px dashed #bbb':bw+'px '+d.s+' #111'};border-radius:${Math.min(12,d.r*2)}px"><i style="${f('hd')}">STORE NAME</i><b style="${f('n')}">Almond USA</b><u style="${f('p')}">4.390</u></div><span>${d.n}</span></button>`};
 const applySty=id=>{const d=STY.find(x=>x.id===id);if(!d)return;
  T.s=d.s;T.w=d.w;T.r=d.r;T.pd=d.pd;T.dv=d.dv;T.ig=d.ig;T.pg=d.pg;
- ['hd','n','a','z','o','p'].forEach(k=>{const z=T.P[k]||(T.P[k]=mk(0));z.f=d.f[k]||'';z.b=(d.b&&k in d.b)?d.b[k]:(['hd','n','o','p'].includes(k)?1:0);z.it=(d.it&&d.it[k])||0;z.sh=(d.sh&&d.sh[k])||0;z.ow=(d.ow&&d.ow[k])||0;z.ls=(d.ls&&d.ls[k])||0});
+ ['hd','n','a','z','o','p'].forEach(k=>{const z=T.P[k]||(T.P[k]=mk(0));z.f=d.f[k]||'';z.b=(d.b&&k in d.b)?d.b[k]:(['hd','n','p'].includes(k)?1:0);if(d.sz&&k in d.sz)z.s=d.sz[k];z.it=(d.it&&d.it[k])||0;z.sh=(d.sh&&d.sh[k])||0;z.ow=(d.ow&&d.ow[k])||0;z.ls=(d.ls&&d.ls[k])||0});
  T.sty=id;ens();sv();ui();pui();render();toast('Style applied: '+d.n+' – edit anything you like')};
 q('sty').innerHTML=STY.map(stySw).join('');
 q('sty').querySelectorAll('button').forEach(b=>b.onclick=()=>applySty(b.dataset.st));
@@ -506,12 +543,12 @@ setInterval(()=>{if(!T)return;q('sty').querySelectorAll('button').forEach(x=>x.c
 /* ---- drop a file onto the window ---- */
 ['dragover','drop'].forEach(n=>window.addEventListener(n,e=>{e.preventDefault();if(n==='drop'&&e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){try{q('file').files=e.dataTransfer.files;q('file').dispatchEvent(new Event('change',{bubbles:true}))}catch(x){}}}));
 /* ---- undo / reset ---- */
-const HIST=[];let cur=null,hk=key();
+const HIST=[];let cur=null,hk=layId();
 const markPre=()=>{const L0=q('lay').value,n=+q('ipb').value||1;document.querySelectorAll('.presets button').forEach(x=>{const P=PRE[x.dataset.p];x.classList.toggle('on',!!P&&P.lay===L0&&P.n===n)})};
-setInterval(()=>{markPre();if(!T||dr||HD)return;if(key()!==hk){hk=key();HIST.length=0;cur=null}const j=JSON.stringify(T);if(j===cur)return;if(cur!==null){HIST.push(cur);if(HIST.length>40)HIST.shift()}cur=j;q('undo').disabled=!HIST.length},500);
-q('undo').onclick=()=>{if(!HIST.length)return;const j=HIST.pop(),o=JSON.parse(j);S.set(key(),j);S.set('bm_gr_'+q('lay').value,JSON.stringify(o.gr||[]));loadT();ui();pui();render();cur=JSON.stringify(T);q('undo').disabled=!HIST.length};
+setInterval(()=>{markPre();if(!T||dr||HD)return;if(layId()!==hk){hk=layId();HIST.length=0;cur=null}const j=JSON.stringify(T);if(j===cur)return;if(cur!==null){HIST.push(cur);if(HIST.length>40)HIST.shift()}cur=j;q('undo').disabled=!HIST.length},500);
+q('undo').onclick=()=>{if(!HIST.length)return;const j=HIST.pop(),o=JSON.parse(j);S.set(key(),j);S.set('bm_gr_shared',JSON.stringify(o.gr||[]));S.set(posKey(),JSON.stringify(posOf(o)));loadT();ui();pui();render();cur=JSON.stringify(T);q('undo').disabled=!HIST.length};
 let rt;q('reset').onclick=()=>{const b=q('reset');if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to confirm';rt=setTimeout(()=>{delete b.dataset.arm;b.textContent='Optimum reset'},3000);return}
- clearTimeout(rt);delete b.dataset.arm;b.textContent='Optimum reset';S.set(key(),'');S.set('bm_gr_'+q('lay').value,'[]');loadT();ui();pui();render();{const L0=q('lay').value,n0=+q('ipb').value||1,pb=[...document.querySelectorAll('.presets button')].find(x=>{const P=PRE[x.dataset.p];return P&&P.lay===L0&&P.n===n0});if(pb)pb.click()}toast('Design reset')};
+ clearTimeout(rt);delete b.dataset.arm;b.textContent='Optimum reset';S.set(key(),'');S.set('bm_gr_shared','[]');S.set('bm_pos_bigseeded','1');try{Object.keys(localStorage).filter(k=>k.startsWith('bm_pos_')&&k!=='bm_pos_bigseeded').forEach(k=>localStorage.removeItem(k))}catch(e){}loadT();ui();pui();render();{const L0=q('lay').value,n0=+q('ipb').value||1,pb=[...document.querySelectorAll('.presets button')].find(x=>{const P=PRE[x.dataset.p];return P&&P.lay===L0&&P.n===n0});if(pb)pb.click()}toast('Design reset')};
 /* ---- live warnings ---- */
 function warn(){if(!q('warn'))return;const w=[];let small=0,out=0,ov=0;
  document.querySelectorAll('.pt.n,.pt.p,.pt.o,.pt.hd,.pt.a,.pt.z').forEach(e=>{const r=e.getBoundingClientRect();if(r.height>0&&r.height/u<3.2)small++});
@@ -528,7 +565,7 @@ const _df=divFit;divFit=function(){_df.apply(this,arguments);try{warn()}catch(e)
 /* ---- first-run tour ---- */
 const TOUR=[['Welcome 👋','Board Maker turns your item list into price boards and shelf labels in 4 easy steps. This tour takes 30 seconds.'],
 ['1 · Add your items','Press “Choose file” (Excel or CSV), or open “Type or paste items”. Press “Choose items…” to untick anything you do not want to print.'],
-['2 · Choose layout & style','Tap a layout, then tap a style. The text stretches to fill each border automatically, and you can change anything afterwards. Your choices are remembered for each layout.'],
+['2 · Choose layout & style','Tap a layout, then tap a style. The text stretches to fill each border automatically, and you can change anything afterwards. Fonts apply to all layouts, and each layout remembers its own divider, border and arrangement. Nothing overlaps: lines keep their order and shrink to fit if needed.'],
 ['3 · Your shop details','Add your header text and logo, then pick the currency and barcode. Need finer control? Switch to Advanced at the top of the panel.'],
 ['4 · Preview & print','Press “Preview & print”. You will see every page exactly as it will print, and nothing is printed until you press “Print now”.']];
 let ti=0;
