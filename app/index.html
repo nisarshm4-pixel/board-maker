@@ -84,12 +84,14 @@ button{cursor:pointer;background:var(--ac);color:#fff;border:0;font-weight:bold;
 .presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}.presets button{margin-top:0}
 #warn{font-size:12px;margin-bottom:4px}#warn div{background:#fef3c7;color:#78350f;border:1px solid #f59e0b;border-radius:6px;padding:5px 8px;margin-bottom:4px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:8px 14px;border-radius:20px;z-index:400;font-size:13px}#toast[hidden]{display:none}
-#pv{position:fixed;inset:0;background:#e5e7eb;z-index:250;display:flex;flex-direction:column}#pv[hidden]{display:none}
-#pvh{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid #ccc;flex-wrap:wrap}#pvh button{margin:0;width:auto;padding:9px 18px}#pvi{font-size:13px;color:#555}
-#pvw{padding:0 14px}#pvw div{background:#fef3c7;color:#78350f;border:1px solid #f59e0b;border-radius:6px;padding:5px 8px;margin-top:6px;font-size:12px}
-#pvs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;align-items:center;gap:6px}#pvs .cap{font-size:12px;color:#555;margin-top:8px}
+#pvwrap{position:sticky;top:0;z-index:30;background:var(--panel);padding:8px 0 6px;margin:2px 0 2px}
+#pvbtn{min-height:44px;font-size:16px;border-radius:10px;margin-top:0}
+#pvbtn.on{outline:2px solid var(--ac);background:#fee2e2;color:#7f1d1d}
+#pvbtn:disabled,#prt:disabled{opacity:.55;cursor:wait}
+body.previewing .cell.gd{border-color:transparent}
+body.printing #side,body.printing #prev{pointer-events:none}
 .presets button.on{outline:2px solid #b91c1c;background:#fee2e2}
-@media print{#toast,#warn,#pv{display:none!important}}
+@media print{#toast,#warn{display:none!important}}
 /* ---- simple look ---- */
 body{font-family:"Segoe UI",system-ui,Arial,sans-serif}
 h1{font-size:21px;letter-spacing:.2px;margin:0 0 8px}
@@ -117,6 +119,7 @@ button{border-radius:8px;min-height:36px}
 <details><summary>Put fields on one line</summary><div class="grp"><div class="row"><b style="flex:1;align-self:center">Group</b><button class="s" id="gadd" style="margin-top:0">＋ Add Row</button></div><div id="glist"></div><div class="hint">Each row is one line: the fields you tick sit side by side on that line (use the order boxes to arrange them). Fields in no row stay as separate lines below.</div></div></details>
 </details>
 </details>
+<div id="pvwrap"><button class="s" id="pvbtn" aria-pressed="false" title="Show all boards clean, without edit lines">👁 Preview</button></div><div class="hint" id="pvhint">Preview shows all boards clean. Tap again to edit.</div>
 <details class="more"><summary>More options</summary>
 <label>Currency</label><select id="cd"><option value="s">Omani Riyal symbol</option><option value="R.O" selected>R.O</option><option value="OMR">OMR</option><option value="c">Custom…</option></select><input id="ccur" placeholder="Type your currency text" style="display:none"><input id="cur" type="hidden" value="R.O"><input id="cm" type="hidden" value="t">
 <details><summary>Header &amp; pictures</summary>
@@ -138,7 +141,7 @@ button{border-radius:8px;min-height:36px}
 <label>Border</label><div class="row"><select id="bs"><option value="none">None</option><option value="solid">solid</option><option value="dashed">dashed</option><option value="dotted">dotted</option><option value="double">double</option></select><select id="bon"><option value="t">Each ticket</option><option value="p">Whole page</option><option value="b">Both</option></select></div>
 <label class="ck"><input type="checkbox" id="dvon"> Divider line under the header (this layout only)</label>
 <label class="ck"><input type="checkbox" id="pg"> Cut guides (dashed lines between tickets)</label>
-<label class="ck"><input type="checkbox" id="sm" checked> Edit view (shows one page; red line = print area)</label>
+<input type="checkbox" id="sm" checked hidden>
 <details open><summary>Part options</summary><div class="hint">Drag any part to hand place it. It stays exactly there until you change it. Side squares stretch, corner squares resize. For English/Arabic description, side squares set a fixed length for every item in this layout: short names expand (max 2.5×), long names squeeze width only, height stays. Measurement lines show left/right/top/bottom gaps in mm and do not print.</div>
 <label>Part to adjust</label><select id="ps"></select>
 <div class="row"><label class="ck"><input type="checkbox" id="pon"> Show</label><label class="ck"><input type="checkbox" id="pb"> Bold</label></div>
@@ -158,14 +161,13 @@ button{border-radius:8px;min-height:36px}
 <div class="row"><input id="mname" placeholder="New model name"><button class="s" id="mnew">Save as new</button></div>
 <div id="mmsg" class="hint">A model keeps the layout, positions, sizes, fonts, border, header text and pictures. Choose one, edit it, then press Save changes, or type a name and press Save as new.</div></details>
 </details>
-<div id="act"><div id="warn"></div><button id="prt">🖨 Preview &amp; print</button><div class="dev">Developed by Nisar</div></div></div>
+<div id="act"><div id="warn"></div><button id="prt">🖨 Print</button><div class="dev">Developed by Nisar</div></div></div>
 <div id="prev"></div></div>
 <div id="mb" hidden><div class="modal"><h2>Columns &amp; separator</h2>
 <div class="hint">Choose which column of your file holds each field. Leave “none” for fields you don't have (a missing Arabic name or size takes no space). If New price has a value, the old price is shown struck through.</div>
 <div class="mgrid" id="mgrid"></div><div class="row"><div><label>Separator (text/CSV)</label><select id="sep"><option value="auto">Auto</option><option value="comma">Comma ,</option><option value="tab">Tab</option><option value="semi">Semicolon ;</option><option value="pipe">Pipe |</option></select></div><div><label>&nbsp;</label><button class="s" id="mauto">Auto-detect columns</button></div></div>
 <div class="hint" id="mnote"></div><div class="tw" id="mt"></div><button id="md">Done</button></div></div>
 <div id="sb" hidden><div class="modal"><h2>Choose items to print</h2><input id="sq" placeholder="Search…"><div class="row"><button class="s" id="sall">Select all shown</button><button class="s" id="snone">Select none shown</button></div><div id="sl" class="sl"></div><div class="hint" id="sn"></div><button id="sd">Done</button></div></div>
-<div id="pv" hidden><div id="pvh"><b id="pvt"></b><span id="pvi"></span><span style="flex:1"></span><label id="pvdl" style="font-size:13px;display:flex;gap:6px;align-items:center;margin:0;color:#333;cursor:pointer"><input type="checkbox" id="pvdlg" style="width:auto;margin:0"> Choose printer / copies</label><button class="s" id="pvb"></button><button id="pvp"></button></div><div id="pvw"></div><div id="pvs"></div></div>
 <div id="toast" hidden></div>
 <div id="ov"><div id="measure"></div></div><div class="gl" id="gx"></div><div class="gl" id="gy"></div>
 <script>
@@ -640,13 +642,13 @@ $('mth').oninput=()=>{const v=+$('mth').value;if(v>0){T.xw=cl(v,.05,5);sv();rend
 const layUI=()=>{const [c,r,o]=$('lay').value.split(',');$('lc').value=+c||1;$('lr').value=+r||1;$('lo').value=o==='l'?'l':'p'};
 ['lo','lc','lr','im'].forEach(f=>$(f).onchange=()=>{if(f!=='im')setLay();loadT();ui();render()});
 $('clr').onclick=()=>{$('data').value='';fname='';SELX.clear();render()};
-$('prt').onclick=()=>{parse();if(!last.items.length)return say('Nothing to print yet – choose a file or paste items first.','bad');if(last.items.length-SELX.size<1)return say('No items are selected – open “Choose items…” and tick the items to print.','bad');$('sm').checked=false;render();(()=>{const q=$('lay').value.split(',');window.bm?bm.print({pageSize:q[4]||'A4',landscape:q[2]==='l',dialog:!!($('pvdlg')&&$('pvdlg').checked)}):window.print()})()};
+$('prt').onclick=()=>{parse();if(!last.items.length)return say('Nothing to print yet – choose a file or paste items first.','bad');if(last.items.length-SELX.size<1)return say('No items are selected – open “Choose items…” and tick the items to print.','bad');$('sm').checked=false;render();(()=>{const q=$('lay').value.split(',');window.bm?bm.print({pageSize:q[4]||'A4',landscape:q[2]==='l',dialog:false}):window.print()})()};
 ['lay','im','cm','cur','rowsn','cd','ccur'].forEach(f=>{const v=S.get('bm_'+f);if(v!==null)$(f).value=v});const d0=S.get('bm_data');if(d0!==null)$('data').value=d0;
 try{MAP=JSON.parse(S.get('bm_map'))}catch(e){}MAP=MAP||{bc:0,n:1,a:2,z:3,p:4,q:5};try{PICS=JSON.parse(S.get('bm_pics'))||[]}catch(e){}if(!PICS.length){[S.get('bm_himg'),S.get('bm_logo')].forEach((x,i)=>{if(x&&x.length<400000)PICS.push({id:i+1,src:x,role:i?'logo':'pic'})});if(PICS.length)savePics()}
 if(S.get('bm_cd')===null){const c0=$('cur').value;$('cd').value=($('cm').value==='s')?'s':(['R.O','OMR'].includes(c0)?c0:'c');$('ccur').value=c0}curSync();ipbSync();if(S.get('bm_lay')==='1,1,p,2'){$('im').value='m'}if(!$('lay').value)$('lay').value='1,1,p,1';layUI();setLay();try{MODELS=JSON.parse(S.get('bm_models'))||{}}catch(e){}mrebuild(S.get('bm_curmodel'));try{const j=JSON.parse(S.get('bm_hdrs'));if(Array.isArray(j)&&j.length)HDRS=j}catch(e){}if(S.get('bm_hdrs')===null){const l=[S.get('bm_h1'),S.get('bm_h2')].filter(x=>x!=null&&x!=='');if(l.length)HDRS=l.map((t,i)=>({id:i+1,text:t}))}hrebuild();rebuildPS();loadT();ui();render();if(document.fonts)document.fonts.ready.then(()=>{symFit();fit();markFit();divFit();place();if(MIGABS||OPT)captureAbs()});
 </script><script>
 (()=>{
-const q=id=>document.getElementById(id);const prtOrig=q('prt').onclick;
+const q=id=>document.getElementById(id);
 /* ---- toast ---- */
 let tt0;const toast=t=>{const e=q('toast');e.textContent=t;e.hidden=false;clearTimeout(tt0);tt0=setTimeout(()=>e.hidden=true,2400)};
 /* ---- one simple auto-fit control ---- */
@@ -690,7 +692,7 @@ document.querySelectorAll('.presets button').forEach(b=>b.onclick=()=>{const P=P
  document.querySelectorAll('.presets button').forEach(b=>{const k=b.dataset.p,x=PL[k];if(x)b.innerHTML=ICON[k]+'<b>'+x[0]+'</b><small>'+x[1]+'</small>'});
  [...q('side').querySelectorAll('label')].filter(l=>/Quick start/.test(l.textContent)).forEach(l=>l.textContent='Layout – tap one')})();
 /* ---- drop a file onto the window ---- */
-['dragover','drop'].forEach(n=>window.addEventListener(n,e=>{e.preventDefault();if(n==='drop'&&e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){try{q('file').files=e.dataTransfer.files;q('file').dispatchEvent(new Event('change',{bubbles:true}))}catch(x){}}}));
+['dragover','drop'].forEach(n=>window.addEventListener(n,e=>{e.preventDefault();if(n==='drop'&&!document.body.classList.contains('printing')&&e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){try{q('file').files=e.dataTransfer.files;q('file').dispatchEvent(new Event('change',{bubbles:true}))}catch(x){}}}));
 /* ---- preset highlight ---- */
 const markPre=()=>{const L0=q('lay').value,n=+q('ipb').value||1;document.querySelectorAll('.presets button').forEach(x=>{const P=PRE[x.dataset.p];x.classList.toggle('on',!!P&&P.lay===L0&&P.n===n)})};
 setInterval(markPre,500);
@@ -705,23 +707,23 @@ function warn(){if(!q('warn'))return;const w=[];let small=0,out=0,ov=0;
  if(small)w.push('Some text is very small (under about 8 pt). Use fewer labels per page or turn off extra lines.');
   q('warn').innerHTML=w.map(x=>'<div>⚠ '+x.replace(/</g,'&lt;')+'</div>').join('')}
 const _df=divFit;divFit=function(){_df.apply(this,arguments);try{warn()}catch(e){}};
-/* ---- print preview ---- */
-let pvWas=false;
-function buildPv(){const box=q('pvs');box.innerHTML='';const pages=[...document.querySelectorAll('#prev .page')],avail=Math.min(900,window.innerWidth-60),n=last.items.length-SELX.size,paper=q('lay').value.split(',')[4]||'A4';
- q('pvt').textContent='Print preview';q('pvi').textContent=n+' tickets · '+pages.length+' page'+(pages.length>1?'s':'')+' · '+paper;
- q('pvb').textContent='← Back to edit';q('pvp').textContent='🖨 Print now';q('pvw').innerHTML=q('warn').innerHTML;
- pages.forEach((pg,i)=>{const w=pg.offsetWidth,h=pg.offsetHeight,k=Math.min(1,avail/w),cap=document.createElement('div');cap.className='cap';cap.textContent='Page '+(i+1)+' of '+pages.length;
-  const wrap=document.createElement('div');wrap.style.cssText='width:'+w*k+'px;height:'+h*k+'px;position:relative;box-shadow:0 2px 10px #0004;background:#fff;flex:none;overflow:hidden';
-  const c=pg.cloneNode(true);c.classList.remove('setup');c.querySelectorAll('.ph,.rh').forEach(e=>e.remove());c.style.cssText+=';position:absolute;left:0;top:0;margin:0;box-shadow:none;transform:scale('+k+');transform-origin:0 0';
-  wrap.append(c);box.append(cap,wrap)})}
-const closePv=()=>{if(q('pv').hidden)return;q('pv').hidden=true;q('sm').checked=pvWas;render()};
-q('prt').onclick=()=>{parse();if(!last.items.length)return say('Nothing to print yet – choose a file or paste items first.','bad');if(last.items.length-SELX.size<1)return say('No items are selected – open “Choose items…” and tick the items to print.','bad');
- pvWas=q('sm').checked;q('sm').checked=false;render();q('pv').hidden=false;q('pvs').innerHTML='';setTimeout(buildPv,250)};
-let pvT=0;const backEdit=(ok,why)=>{clearTimeout(pvT);if(!q('sm').checked&&q('pv').hidden){q('sm').checked=pvWas;render()}if(ok===true)toast('Sent to the printer ✔');else if(ok===false&&why!=='cancelled'&&why!=='Print job canceled')toast('Printing did not start'+(why?' ('+why+')':'')+'. Check that a printer is installed and set as default in Windows, or tick “Choose printer / copies”.')};
-if(window.bm&&bm.onPrinted)bm.onPrinted(backEdit);
-q('pvdlg').checked=S.get('bm_pdlg')==='1';q('pvdlg').onchange=()=>S.set('bm_pdlg',q('pvdlg').checked?'1':'0');
-q('pvb').onclick=closePv;q('pvp').onclick=()=>{q('pv').hidden=true;prtOrig();if(window.bm){clearTimeout(pvT);pvT=setTimeout(backEdit,8000)}else backEdit()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePv()});
+/* ---- Preview button (all boards clean) + Print (no preview page) ---- */
+let printBusy=false,printWasEdit=true,printT=0;
+const syncPreview=()=>{const on=!q('sm').checked,b=q('pvbtn');document.body.classList.toggle('previewing',on);b.textContent=on?'✏️ Back to edit':'👁 Preview';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');q('pvhint').textContent=on?'Showing all boards clean. Tap Back to edit to change anything.':'Preview shows all boards clean. Tap again to edit.'};
+q('pvbtn').onclick=()=>{if(printBusy)return;q('sm').checked=!q('sm').checked;render();syncPreview();toast(q('sm').checked?'Edit view: one page, drag parts to place them.':'Preview: all boards clean, no edit lines.')};
+const finishPrint=(ok,why)=>{if(!printBusy)return;printBusy=false;document.body.classList.remove('printing');clearTimeout(printT);['side','prev','mb','sb'].forEach(i=>{const e=q(i);if(e)e.inert=false});q('prt').disabled=false;q('pvbtn').disabled=false;q('sm').checked=printWasEdit;render();syncPreview();
+ if(ok===true)toast('Sent to the printer ✔');else if(ok===false&&why!=='cancelled'&&why!=='Print job canceled')toast('Printing did not start'+(why?' ('+why+')':'')+'. Check that a printer is installed and set as default in Windows.')};
+if(window.bm&&bm.onPrinted)bm.onPrinted(finishPrint);
+try{localStorage.removeItem('bm_pdlg')}catch(e){}
+q('prt').onclick=()=>{if(printBusy)return;parse();if(!last.items.length)return say('Nothing to print yet – choose a file or paste items first.','bad');if(last.items.length-SELX.size<1)return say('No items are selected – open “Choose items…” and tick the items to print.','bad');
+ printBusy=true;document.body.classList.add('printing');printWasEdit=q('sm').checked;q('prt').disabled=true;q('pvbtn').disabled=true;['side','prev','mb','sb'].forEach(i=>{const e=q(i);if(e)e.inert=true});q('sm').checked=false;render();syncPreview();
+ const lay=q('lay').value.split(',');
+ const go=()=>{try{if(window.bm&&bm.print){bm.print({pageSize:lay[4]||'A4',landscape:lay[2]==='l',dialog:false});clearTimeout(printT);printT=setTimeout(()=>finishPrint(),120000)}else{window.print();finishPrint()}}catch(e){finishPrint(false,e&&e.message)}};
+ /* let every board lay out (and pictures decode) before the printer takes the page */
+ const imgs=[...document.querySelectorAll('#prev img')].filter(i=>!i.complete||!i.naturalWidth);
+ if(imgs.length&&window.Promise){let done=false;const once=()=>{if(!done){done=true;go()}};Promise.all(imgs.map(i=>i.decode?i.decode().catch(()=>{}):new Promise(r=>{i.onload=i.onerror=r}))).then(once);setTimeout(once,1000)}
+ else if(window.requestAnimationFrame){let done=false;const once=()=>{if(!done){done=true;go()}};requestAnimationFrame(()=>requestAnimationFrame(once));setTimeout(once,500)}else go()};
+syncPreview();
 /* ---- moving or resizing on the preview keeps exactly what you see ---- */
 let baked=false;
 const isHdEl=e=>e&&e.matches&&e.matches('.hd,.pic');
