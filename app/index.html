@@ -38,13 +38,13 @@ button{cursor:pointer;background:var(--ac);color:#fff;border:0;font-weight:bold;
 .pt.logo img{max-width:30cqw;max-height:20cqh;object-fit:contain}.board .pt.logo img{max-height:24cqh}.lbd .pt.logo img{max-height:14cqh}
 
 .n{font-size:calc(var(--s)*var(--f,1)*min(10cqh,6cqw))}.a{font-size:calc(var(--s)*var(--f,1)*min(9cqh,5.5cqw));direction:rtl}.z{font-size:calc(var(--s)*var(--f,1)*min(7cqh,4.5cqw))}
-.b{width:calc(var(--s)*80cqw);height:calc(var(--s)*14cqh*var(--bns,1))}.b svg{width:100%;height:100%;display:block}
+.b{width:calc(var(--s)*80cqw);height:calc(var(--s)*12.5cqh*var(--bns,1))}.b svg{width:100%;height:100%;display:block}
 .o{font-size:calc(var(--s)*var(--f,1)*min(9cqh,6cqw));padding:.3mm 1mm}.pt.o{position:relative}
 .p{font-size:calc(var(--s)*var(--f,1)*min(26cqh,17cqw));font-family:Impact,'Arial Black',sans-serif}
 .board .pic img{max-height:calc(var(--s)*36cqh)}.board .n{font-size:calc(var(--s)*var(--f,1)*min(8cqh,7cqw))}.board .a{font-size:calc(var(--s)*var(--f,1)*min(7cqh,6cqw))}
 .board .p{font-size:calc(var(--s)*var(--f,1)*min(30cqh,14cqw))}.board .o{font-size:calc(var(--s)*var(--f,1)*min(8cqh,8cqw))}.board .b{height:calc(var(--s)*12cqh*var(--bns,1))}
 .lbd{justify-content:flex-start;gap:1mm}.lst{flex:1;min-height:0;width:100%;display:grid;margin-top:26cqh}
-.rw{container-type:size;display:grid;grid-template-columns:1fr 18% 26%;align-items:center;border-top:.3mm solid transparent;min-width:0}.rw::before{content:'';position:absolute;top:-.3mm;left:min(var(--rwi,0mm),50%);right:min(var(--rwi,0mm),50%);border-top:.3mm solid #000;pointer-events:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rw{container-type:size;display:grid;grid-template-columns:1fr 18% 26%;align-items:center;border-top:.3mm solid transparent;min-width:0}.rw::before{content:'';position:absolute;top:-.3mm;left:min(var(--rwiL,var(--rwi,0mm)),50%);right:min(var(--rwiR,var(--rwi,0mm)),50%);border-top:.3mm solid #000;pointer-events:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .rc{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;height:100%;overflow:visible}.rc.nm{align-items:flex-start;padding-left:2mm}
 .lbd .pic img{max-height:calc(var(--s)*16cqh)}.lbd .rw .n{font-size:calc(var(--s)*var(--f,1)*min(34cqh,4.2cqw))}.lbd .rw .a{font-size:calc(var(--s)*var(--f,1)*min(26cqh,3.2cqw))}.lbd .rw .z{font-size:calc(var(--s)*var(--f,1)*min(22cqh,3cqw))}.lbd .rw .o{font-size:calc(var(--s)*var(--f,1)*min(26cqh,4cqw))}.lbd .rw .p{font-size:calc(var(--s)*var(--f,1)*min(46cqh,8cqw))}
 .cs{height:.74em;height:calc(1cap*1.03);aspect-ratio:1.898;width:auto;display:inline-block;vertical-align:baseline;margin-right:.12em}
@@ -72,7 +72,7 @@ button{cursor:pointer;background:var(--ac);color:#fff;border:0;font-weight:bold;
 .ab{position:absolute;z-index:102;height:20px;width:20px;margin:0;padding:0;font-size:11px;line-height:1;border-radius:4px;pointer-events:auto;box-shadow:0 1px 4px #0006;color:#fff;border:0;text-align:center}
 .mv{background:#06f}.wd{background:#0a8}.ht{background:#80c}.sz{background:#e80}.mg{background:#d00}.gp{background:#555}.bd{background:#0a6}.lb{background:#fff;color:#000;border:1px solid #0a6;pointer-events:none}
 .gl{position:fixed;background:#e0f;z-index:99;pointer-events:none;display:none}
-.rw,.rc{position:relative}.lbd .rw .pt.b{width:70%;height:calc(var(--s)*28cqh*var(--bns,1))}.lbd .rw .pt.bt{font-size:calc(var(--s)*var(--f,1)*min(30cqh,4cqw))}.pt.abs{position:absolute;transform:translate(-50%,-50%) translate(var(--x),var(--y)) scale(var(--w,1),var(--h,1))}
+.rw,.rc{position:relative}.lbd .rw .pt.b{width:70%;height:calc(var(--s)*28cqh*var(--bns,1))}.lbd .rw .pt.bt{font-size:calc(var(--s)*var(--f,1)*min(30cqh,4cqw))}.pt.abs{position:absolute;transform:translate(-50%,-50%) translate(var(--x),var(--y)) scale(var(--w,1),var(--h,1))}.cell .pt.hpic.absfix{position:absolute}/* .cell .pt.hpic relative (0,3,0) beat .pt.abs: picture sat in flex flow mid-ticket, behind Arabic/packing/barcode. absfix set by migrateHpic so a hand-placed picture keeps its exact spot */
 .pt.abs.hpic img{width:100%;height:auto;max-height:30cqh;object-fit:contain}.pt.abs.logo img{width:100%;height:auto;max-width:none;max-height:24cqh;object-fit:contain}
 #measure{position:fixed;inset:0;pointer-events:none;z-index:101}#measure .ml{position:absolute;background:#f59e0b;box-shadow:0 0 0 .5px #fff}#measure .mc{position:absolute;background:transparent;border-left:1.5px dashed #2563eb}#measure .mh{position:absolute;background:transparent;border-top:1.5px dashed #2563eb}#measure .ma{position:absolute;background:#d946ef}#measure .mt{position:absolute;transform:translate(-50%,-50%);background:#111;color:#fff;border:1px solid #f59e0b;border-radius:999px;padding:1px 6px;font:bold 11px/1.35 Arial,sans-serif;white-space:nowrap;box-shadow:0 1px 4px #0006}#measure .mt.diff{background:#b91c1c;border-color:#fff}
 @media print{#measure{display:none!important}}
@@ -184,8 +184,8 @@ const HR={bc:/bar\s*-?code|^(code|ean|upc|sku|plu)$|item\s*code/i,a:/arab|عرب
 const mk=b=>({on:1,s:100,x:0,y:0,w:100,h:100,b,f:'',ow:0,sh:0,it:0,ls:0,af:'',bm:'',hand:1,frozen:1,ax:null,ay:null,aw:null,dl:null}),DEF=()=>({simple:1,m:[6,6,6,6],g:2,s:'solid',w:1.2,r:4,pd:3,on:'t',pg:0,x:'l',xt:1,xw:null,gr:[],dv:1,af:0,afw:0,ig:2,hl:'m',lp:'m',hs:'fill',bi:[0,0,0,0],P:{hd:Object.assign(mk(1),{f:'Arial Black'}),n:Object.assign(mk(1),{f:'Arial Black'}),a:Object.assign(mk(1),{f:'Traditional Arabic'}),z:Object.assign(mk(1),{f:'Arial'}),b:Object.assign(mk(0),{bold:1,font:'Arial'}),o:Object.assign(mk(0),{f:'Arial',s:85}),p:Object.assign(mk(1),{f:'Impact',s:100})}});
 let T,test=0,PICS=[],HDRS=[{id:1,text:'AL ISTEQRAR HYPER MARKET'}],SELX=new Set(),MAP,last={items:[],h:0,map:{},R:[]},dr=null,tm,iv,st=document.createElement('style');document.head.appendChild(st);
 const key=()=>'bm_t_shared',oldKey=()=>'bm_t_'+$('lay').value+($('im').value==='m'?'_m':''),layId=()=>$('lay').value+($('im').value==='m'?'_m'+($('rowsn').value||5):''),posKey=()=>'bm_pos_'+layId();
-const posOf=t=>{const P={};for(const k in t.P||{}){const z=t.P[k];if(z)P[k]={x:z.x||0,y:z.y||0,w:z.w==null?100:z.w,h:z.h==null?100:z.h,s:z.s==null?100:z.s,hand:1,frozen:1,ax:z.ax==null?null:z.ax,ay:z.ay==null?null:z.ay,aw:z.aw==null?null:z.aw,dl:z.dl==null?null:z.dl}}return{v:3,simple:t.simple?1:0,P,af:t.simple?0:(t.af||0),afw:t.afw||0,hl:t.simple?'m':(t.hl||'lp'),lp:t.lp||'m',hs:t.hs,m:t.m,g:t.g,bi:t.bi,dv:t.dv,s:t.s,w:t.w,r:t.r,pd:t.pd,pg:t.pg,ig:t.ig,on:t.on,hbz:t.hbz==null?null:t.hbz}};
-const applyPos=(t,o)=>{if(!o)return;for(const k in o.P||{}){const z=t.P[k]||(t.P[k]=mk(0)),q=o.P[k];z.x=q.x||0;z.y=q.y||0;z.w=q.w==null?100:q.w;z.h=q.h==null?100:q.h;z.hand=1;z.frozen=1;z.ax=q.ax==null?null:q.ax;z.ay=q.ay==null?null:q.ay;z.aw=q.aw==null?null:q.aw;z.dl=q.dl==null?null:q.dl;if(q.s!=null)z.s=q.s}Object.keys(t.P).forEach(k=>{if(/^i\d+$/.test(k)&&!PICS.some(x=>'i'+x.id===k))delete t.P[k];else if(/^h\d+$/.test(k)&&!HDRS.some(h=>hkey(h.id)===k))delete t.P[k]});PICS.forEach(x=>{const k='i'+x.id;if(!(o.P&&o.P[k])&&t.P[k])Object.assign(t.P[k],{x:0,y:0,w:100,h:100,hand:1,frozen:1,ax:null,ay:null,aw:null,dl:null})});HDRS.forEach(h=>{const k=hkey(h.id);if(!(o.P&&o.P[k])&&t.P[k])Object.assign(t.P[k],{x:0,y:0,w:100,h:100,hand:1,frozen:1,ax:null,ay:null,aw:null,dl:null})});t.simple=o.simple?1:0;t.af=o.simple?0:(o.af==null?1:o.af);t.afw=o.afw||0;t.hl=o.simple?'m':(o.hl||'lp');if(o.lp)t.lp=o.lp;if(Array.isArray(o.m))t.m=o.m.slice();if(o.g!=null)t.g=o.g;if(Array.isArray(o.bi))t.bi=o.bi.slice();['dv','s','w','r','pd','pg','ig','on','hs'].forEach(k=>{if(o[k]!=null)t[k]=o[k]});t.hbz=o.hbz==null?null:o.hbz};
+const posOf=t=>{const P={};for(const k in t.P||{}){const z=t.P[k];if(z)P[k]={x:z.x||0,y:z.y||0,w:z.w==null?100:z.w,h:z.h==null?100:z.h,s:z.s==null?100:z.s,hand:1,frozen:1,ax:z.ax==null?null:z.ax,ay:z.ay==null?null:z.ay,aw:z.aw==null?null:z.aw,dl:z.dl==null?null:z.dl,absfix:z.absfix?1:0}}return{v:3,simple:t.simple?1:0,P,af:t.simple?0:(t.af||0),afw:t.afw||0,hl:t.simple?'m':(t.hl||'lp'),lp:t.lp||'m',hs:t.hs,m:t.m,g:t.g,bi:t.bi,dv:t.dv,s:t.s,w:t.w,r:t.r,pd:t.pd,pg:t.pg,ig:t.ig,on:t.on,hbz:t.hbz==null?null:t.hbz}};
+const applyPos=(t,o)=>{if(!o)return;for(const k in o.P||{}){const z=t.P[k]||(t.P[k]=mk(0)),q=o.P[k];z.x=q.x||0;z.y=q.y||0;z.w=q.w==null?100:q.w;z.h=q.h==null?100:q.h;z.hand=1;z.frozen=1;z.ax=q.ax==null?null:q.ax;z.ay=q.ay==null?null:q.ay;z.aw=q.aw==null?null:q.aw;z.dl=q.dl==null?null:q.dl;z.absfix=q.absfix?1:0;if(q.s!=null)z.s=q.s}Object.keys(t.P).forEach(k=>{if(/^i\d+$/.test(k)&&!PICS.some(x=>'i'+x.id===k))delete t.P[k];else if(/^h\d+$/.test(k)&&!HDRS.some(h=>hkey(h.id)===k))delete t.P[k]});PICS.forEach(x=>{const k='i'+x.id;if(!(o.P&&o.P[k])&&t.P[k])Object.assign(t.P[k],{x:0,y:0,w:100,h:100,hand:1,frozen:1,ax:null,ay:null,aw:null,dl:null})});HDRS.forEach(h=>{const k=hkey(h.id);if(!(o.P&&o.P[k])&&t.P[k])Object.assign(t.P[k],{x:0,y:0,w:100,h:100,hand:1,frozen:1,ax:null,ay:null,aw:null,dl:null})});t.simple=o.simple?1:0;t.af=o.simple?0:(o.af==null?1:o.af);t.afw=o.afw||0;t.hl=o.simple?'m':(o.hl||'lp');if(o.lp)t.lp=o.lp;if(Array.isArray(o.m))t.m=o.m.slice();if(o.g!=null)t.g=o.g;if(Array.isArray(o.bi))t.bi=o.bi.slice();['dv','s','w','r','pd','pg','ig','on','hs'].forEach(k=>{if(o[k]!=null)t[k]=o[k]});t.hbz=o.hbz==null?null:o.hbz};
 const sv=()=>{S.set(key(),JSON.stringify(T));S.set('bm_gr_shared',JSON.stringify(T.gr||[]));S.set(posKey(),JSON.stringify(posOf(T)))},r1=v=>Math.round(v*10)/10,cl=(v,a,b)=>Math.min(b,Math.max(a,v));
 let FV=0,FVSEEDED=0,MIGABS=0,OPT=0,CAPTURING=0;
 function loadT(){T=DEF();FV=0;FVSEEDED=0;const sharedRaw=S.get(key()),sharedHad=!!sharedRaw;let migratedFrom=null;
@@ -221,8 +221,26 @@ const dvCss=()=>{const i=dvInset();return `left:${i}mm;right:${i}mm`};
 /* Price-list row lines use the same inset as the header divider. Rows sit
    inside the cell padding, so subtract it: the line ends at the same
    left/right point as the divider, inside the border. */
-const rowInset=()=>Math.max(0,dvInset()-(+T.pd||0));
-const applyDivider=()=>{const i=dvInset();document.querySelectorAll('#prev .dv').forEach(d=>{d.style.left=i+'mm';d.style.right=i+'mm';d.style.borderTopWidth=Math.max(.45,+T.w||.4)+'mm'});document.querySelectorAll('#prev .lst').forEach(l=>l.style.setProperty('--rwi',rowInset()+'mm'))};
+/* Allowed content rect inside the border(s): ticket border inset+thickness
+   (Each/Both) and page frame thickness (Whole/Both) both count, on every
+   side. Nothing automatic may cross it; hand placement may use the padding
+   up to this rect, never past it. */
+const cellAllow=cell=>{const cr=cell.getBoundingClientRect(),bw=T.s!=='none'?(+T.w||0):0,bi=Array.isArray(T.bi)?T.bi:[0,0,0,0];
+ let L=cr.left,R=cr.right,Tp=cr.top,B=cr.bottom;
+ if(bw&&T.on!=='p'){L=Math.max(L,cr.left+((bi[3]||0)+bw)*u);R=Math.min(R,cr.right-((bi[1]||0)+bw)*u);Tp=Math.max(Tp,cr.top+((bi[0]||0)+bw)*u);B=Math.min(B,cr.bottom-((bi[2]||0)+bw)*u)}
+ if(bw&&T.on!=='t'){const pg=cell.closest('.page');if(pg){const pr=pg.getBoundingClientRect(),m=T.m||[6,6,6,6];
+  L=Math.max(L,pr.left+(m[3]+bw)*u);R=Math.min(R,pr.right-(m[1]+bw)*u);Tp=Math.max(Tp,pr.top+(m[0]+bw)*u);B=Math.min(B,pr.bottom-(m[2]+bw)*u)}}
+ return{l:L,r:R,t:Tp,b:B,w:Math.max(0,R-L),h:Math.max(0,B-Tp),cr}};
+/* Cell padding actually applied: the padding setting, but never less than
+   the border inset+thickness, so list rows and flow content stay inside
+   the border on every side in every layout. */
+const effPad=()=>{const bw=T.s!=='none'?(+T.w||0):0,bi=Array.isArray(T.bi)?T.bi:[0,0,0,0],pd=+T.pd||0;
+ return[0,1,2,3].map(i=>Math.max(pd,bw&&T.on!=='p'?(bi[i]||0)+bw:0,bw&&T.on!=='t'?bw:0))};
+const cellPadRect=cell=>{const cr=cell.getBoundingClientRect(),ep=effPad();
+ return{l:cr.left+ep[3]*u,r:cr.right-ep[1]*u,t:cr.top+ep[0]*u,b:cr.bottom-ep[2]*u}};
+const rowInset=()=>Math.max(0,dvInset()-effPad()[3]);
+const rowInsetR=()=>Math.max(0,dvInset()-effPad()[1]);
+const applyDivider=()=>{const i=dvInset();document.querySelectorAll('#prev .dv').forEach(d=>{d.style.left=i+'mm';d.style.right=i+'mm';d.style.borderTopWidth=Math.max(.45,+T.w||.4)+'mm'});document.querySelectorAll('#prev .lst').forEach(l=>{l.style.setProperty('--rwi',rowInset()+'mm');l.style.setProperty('--rwiL',rowInset()+'mm');l.style.setProperty('--rwiR',rowInsetR()+'mm')})};
 /* Simple hand place: ax/ay are the part centre as % of its ticket (or list row).
    x/y are only the user's extra mm move. Nothing recalculates these after placement. */
 function simpleDefault(k,ls){
@@ -230,7 +248,7 @@ function simpleDefault(k,ls){
  if(pic)return pic.role==='logo'?[12,15,18]:[50,15,96];
  if(hi>=0)return[50,15+hi*8,null];
  if(ls)return({n:[50,16,null],a:[50,38,null],z:[50,58,null],b:[50,82,70],o:[50,50,null],p:[50,50,null],om:[50,50,null],dv:[50,24,null]}[k]||[50,50,null]);
- return({n:[50,36,null],a:[50,46,null],z:[50,54,null],b:[50,63,70],o:[50,72,null],p:[50,87,null],om:[50,50,null],dv:[50,27,null]}[k]||[50,50,null])}
+ return({n:[50,36,null],a:[50,46,null],z:[50,54,null],b:[50,62,70],o:[50,72,null],p:[50,87,null],om:[50,50,null],dv:[50,27,null]}[k]||[50,50,null])}
 function ensureSimple(ls){if(!T.simple||OPT||MIGABS)return;ens();let changed=0;
  const caps={hd:85,n:90,a:85,z:85,b:80,o:85,p:80};
  Object.keys(T.P).forEach(k=>{const q=T.P[k];if(!q)return;q.hand=1;q.frozen=1;if(k==='dv'){q.x=0;q.aw=null}
@@ -295,7 +313,7 @@ function render(){
  if(p){say(al.length?`${sel.length} of ${al.length} items selected${fname?' from '+fname:''} · ${Math.ceil(sel.length/per)} pages`+(p.h?' · title row skipped':''):$('data').value.trim()?'No items found – check “Columns & separator”.':'No items yet. Choose a file.',al.length?'ok':$('data').value.trim()?'bad':'');$('selb').textContent=al.length?`Choose items… (${sel.length}/${al.length})`:'Choose items…'}
  ensureSimple(LS);const [mt,mr,mb,ml]=T.m,bd=`${T.w}mm ${T.s} #000`,B=T.s!=='none',cb=B&&T.on!=='p',P=T.P,oc='o',om=P.om||(P.om=mk(0)),mkh=om.on?`<svg class="mk ${T.x==='l'?'line':'xmark'}" data-k="om" viewBox="0 0 100 100" preserveAspectRatio="none" style="--s:${om.s/100};--w:${om.w/100};--h:${om.h/100};--x:${om.x}mm;--y:${om.y}mm">${T.x==='l'?'<line x1="0" y1="50" x2="100" y2="50"/>':'<line x1="0" y1="100" x2="100" y2="0"/><line x1="0" y1="0" x2="100" y2="100"/>'}${sm?(T.x==='l'?'<line class="hit" x1="0" y1="50" x2="100" y2="50"/>':'<line class="hit" x1="0" y1="100" x2="100" y2="0"/><line class="hit" x1="0" y1="0" x2="100" y2="100"/>'):''}</svg>`:'';
  const ts=(k,q)=>/^(b|i\d+)$/.test(k)&&!(k==='b'&&q.bm==='num')?'':`font-weight:${q.b?'bold':'normal'};font-style:${q.it?'italic':'normal'};${q.f?`font-family:${q.f};`:''}letter-spacing:${q.ls}mm;color:#000;`+(q.ow?`-webkit-text-stroke:${q.ow}mm #000;paint-order:stroke fill;`:'')+(q.sh?'text-shadow:.5mm .5mm .8mm #0008;':'');
- const pt=(k,c,h)=>{const q=P[k]||(P[k]=mk(0)),abs=T.simple&&q.ax!=null&&q.ay!=null;return q.on&&h?`<div class="pt ${c}${abs?' abs':''}" data-k="${k}"${c==='hd'?' dir="auto"':''} style="${abs?`left:${q.ax}%;top:${q.ay}%;${q.aw!=null?`width:${q.aw}%;`:''}`:''}--s:${q.s/100};--w:${q.w/100};--h:${q.h/100};--x:${q.x}mm;--y:${q.y}mm;${ts(k,q)}">${h}</div>`:''};
+ const pt=(k,c,h)=>{const q=P[k]||(P[k]=mk(0)),abs=T.simple&&q.ax!=null&&q.ay!=null;return q.on&&h?`<div class="pt ${c}${abs?' abs':''}${q.absfix?' absfix':''}" data-k="${k}"${c==='hd'?' dir="auto"':''} style="${abs?`left:${q.ax}%;top:${q.ay}%;${q.aw!=null?`width:${q.aw}%;`:''}`:''}--s:${q.s/100};--w:${q.w/100};--h:${q.h/100};--x:${q.x}mm;--y:${q.y}mm;${ts(k,q)}">${h}</div>`:''};
  normPics();const top=PICS.filter(x=>x.role!=='logo').map(x=>pt('i'+x.id,'pic hpic',`<img src="${x.src}">`)).join('')+PICS.filter(x=>x.role==='logo').map(x=>pt('i'+x.id,'pic logo',`<img src="${x.src}">`)).join('')+HDRS.map(h=>pt(hkey(h.id),'hd',esc(h.text||''))).join('');
  const dvq=P.dv||(P.dv=mk(0)),dvh=T.dv?`<div class="dv" data-k="dv" style="top:${T.simple&&dvq.ay!=null?`calc(${dvq.ay}% + ${dvq.y||0}mm)`:(dvq.hand?dvq.y:0)+'mm'};${dvCss()};border-top:${Math.max(.45,+T.w||.4)}mm solid #000"><i class="hit"></i></div>`:'';
  const FLD=r=>{const nw=fmt(r.q),bmode=(P.b&&P.b.bm)||'';return{n:r.n?pt('n','n',esc(r.n)):'',a:r.a?pt('a','a',esc(r.a)):'',z:r.z?pt('z','z',esc(r.z)):'',b:bmode==='num'?pt('b','b bt',r.bc?`<span style="font-weight:${P.b.bold?'bold':'normal'};font-family:${P.b.font||'Arial'}">${esc(r.bc)}</span>`:''):pt('b','b',r.bc?`<svg data-bc="${esc(r.bc)}" data-bm="${bmode}" preserveAspectRatio="none"></svg>`:''),o:(nw&&fmt(r.p))?pt('o',oc,`${cur} ${fmt(r.p)}${mkh}`):'',p:(nw||fmt(r.p))?pt('p','p',`${cur} ${nw||fmt(r.p)}`):''}};
@@ -305,16 +323,28 @@ function render(){
  for(let i=0;i<pages;i++){
   out+=`<div class="page ${board==1?'board':''} ${sm?'setup':''} ${T.pg?'pg':''}" style="--mt:${mt}mm;--mr:${mr}mm;--mb:${mb}mm;--ml:${ml}mm;width:${W}mm;height:calc(${H}mm - 1mm);--ph:${H}mm;padding:${mt}mm ${mr}mm ${mb}mm ${ml}mm;gap:${T.g}mm;grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr)">`;FR={cols:+cols,rows:+rows};const cutH=n=>{if(!T.pg)return'';const cu=Math.min(+cols,n),ru=Math.ceil(n/cols),g=T.g,gx=ml+mr+(cols-1)*g,gy=mt+mb+(rows-1)*g;let o='';for(let k=1;k<cu;k++)o+=`<div class="cut v" style="left:calc(${ml}mm + ${k} * ((100% - ${gx}mm) / ${cols} + ${g}mm) - ${g/2}mm);top:${Math.max(0,mt-4)}mm;bottom:${Math.max(0,mb-4)}mm"></div>`;for(let k=1;k<ru;k++)o+=`<div class="cut hz" style="top:calc(${mt}mm + ${k} * ((100% - ${gy}mm) / ${rows} + ${g}mm) - ${g/2}mm);left:${Math.max(0,ml-4)}mm;right:${Math.max(0,mr-4)}mm"></div>`;return o};const frame=idx=>`<div class="bx" data-i="${idx%cols}" data-j="${(idx/cols)|0}" style="${frameCss(idx%cols,(idx/cols)|0)}"></div>`;
   if(B&&T.on!=='t')out+=`<div class="frm" style="inset:${mt}mm ${mr}mm ${mb}mm ${ml}mm;border:${bd};border-radius:${T.r}mm"></div>`;
-  const ch2=its.slice(i*per,i*per+per),cs=`<div class="cell ${LS?'lbd ':''}${T.hl==='lp'?'lp ':''}${cb?'':'gd'}" style="padding:${T.pd}mm;border-radius:${cb?T.r:0}mm;overflow:hidden"><div class="cin">`;
+  const ch2=its.slice(i*per,i*per+per),ep=effPad(),cs=`<div class="cell ${LS?'lbd ':''}${T.hl==='lp'?'lp ':''}${cb?'':'gd'}" style="padding:${ep[0]}mm ${ep[1]}mm ${ep[2]}mm ${ep[3]}mm;border-radius:${cb?T.r:0}mm;overflow:hidden"><div class="cin">`;
   out+=cutH(LS?Math.ceil(ch2.length/N):ch2.length);
-  if(LS)for(let c=0;c<cols*rows;c++){const g=ch2.slice(c*N,c*N+N);if(!g.length)break;out+=(cb?frame(c):'')+cs+top+dvh+`<div class="lst" style="grid-template-rows:repeat(${N},1fr);--rwi:${rowInset()}mm">`+g.map(r=>{const f=FLD(r);if(!T.gr.length)return`<div class="rw"><div class="rc nm">${f.n}${f.a}${f.z}${f.b}</div><div class="rc">${f.o}</div><div class="rc">${f.p}</div></div>`;const ln=GL(f,true);return`<div class="rw gi" style="--L:${Math.max(1,ln.length)}">${ln.join('')}</div>`}).join('')+'</div></div></div>'}
+  if(LS)for(let c=0;c<cols*rows;c++){const g=ch2.slice(c*N,c*N+N);if(!g.length)break;out+=(cb?frame(c):'')+cs+top+dvh+`<div class="lst" style="grid-template-rows:repeat(${N},1fr);--rwi:${rowInset()}mm;--rwiL:${rowInset()}mm;--rwiR:${rowInsetR()}mm">`+g.map(r=>{const f=FLD(r);if(!T.gr.length)return`<div class="rw"><div class="rc nm">${f.n}${f.a}${f.z}${f.b}</div><div class="rc">${f.o}</div><div class="rc">${f.p}</div></div>`;const ln=GL(f,true);return`<div class="rw gi" style="--L:${Math.max(1,ln.length)}">${ln.join('')}</div>`}).join('')+'</div></div></div>'}
   else ch2.forEach((r,idx)=>{out+=(cb?frame(idx):'')+cs+top+dvh+GL(FLD(r),false).join('')+'</div></div>'});
   if(sm)for(let q=(LS?Math.ceil(ch2.length/N):ch2.length);q<cols*rows;q++)out+='<div class="ph"></div>';
   out+='</div>'}
- $('prev').innerHTML=out||'<div class="hint" style="padding:24px;font-size:14px">No items are selected. Press “Choose items…” and tick the items you want to print.</div>';mark();symFit();fit();markFit();divFit();{const pi=[...document.querySelectorAll('.pic img')].filter(i=>!i.complete||!i.naturalWidth);if(pi.length)Promise.all(pi.map(i=>i.decode?i.decode().catch(()=>{}):new Promise(r=>{i.onload=i.onerror=r}))).then(()=>{symFit();fit();markFit();divFit();place();if(MIGABS||OPT)captureAbs()})}
+ $('prev').innerHTML=out||'<div class="hint" style="padding:24px;font-size:14px">No items are selected. Press “Choose items…” and tick the items you want to print.</div>';mark();symFit();fit();markFit();divFit();{const pi=[...document.querySelectorAll('.pic img')].filter(i=>!i.complete||!i.naturalWidth);if(pi.length)Promise.all(pi.map(i=>i.decode?i.decode().catch(()=>{}):new Promise(r=>{i.onload=i.onerror=r}))).then(()=>{symFit();fit();markFit();divFit();place();if(MIGABS||OPT)captureAbs();migrateHpic()})}
  {const c1=document.querySelector('img.cs');if(c1&&c1.decode)c1.decode().then(()=>{symFit();fit();markFit();divFit();place();if(MIGABS||OPT)captureAbs()}).catch(()=>{})}
  document.querySelectorAll('svg[data-bc]').forEach(s=>{try{const _k=Math.min(3,Math.max(.5,((T.P.b&&T.P.b.ns)||100)/100));s.parentElement.style.setProperty('--bns',s.dataset.bm==='bars'?1:(42+14*_k)/56);JsBarcode(s,s.dataset.bc,{format:'CODE128',height:40,margin:0,fontSize:14*_k,fontOptions:(T.P.b&&T.P.b.bold)?'bold':'',font:(T.P.b&&T.P.b.font)||'Arial',displayValue:s.dataset.bm!=='bars'});if(!s.getAttribute('viewBox'))s.setAttribute('viewBox',`0 0 ${parseFloat(s.getAttribute('width'))} ${parseFloat(s.getAttribute('height'))}`)}catch(e){}});fit();markFit();divFit();
- place();if(MIGABS||OPT)captureAbs()}
+ place();if(MIGABS||OPT)captureAbs();migrateHpic()}
+let MIGHPIC=0;
+function migrateHpic(){if(MIGHPIC||!T.simple)return;const els=[...document.querySelectorAll('#prev .cell .pt.hpic.abs:not(.absfix)')];if(!els.length)return;
+ const seen=new Set();let changed=0;
+ els.forEach(e=>{const k=e.dataset.k;if(seen.has(k))return;seen.add(k);const q=T.P[k];if(!q||q.absfix)return;
+  const img=e.querySelector('img');if(img&&(!img.complete||!img.naturalWidth))return;/* wait for decode refit */
+  const untouched=(q.ax===50&&q.ay===15&&q.aw===96&&!q.x&&!q.y&&(q.w==null||q.w===100)&&(q.h==null||q.h===100));
+  if(!untouched){const cell=e.closest('.cell'),cr=cell.getBoundingClientRect(),r=e.getBoundingClientRect();
+   if(cr.width<4||cr.height<4||r.width<1)return;
+   const tr=(e.style.translate||'').trim().split(/\s+/).map(parseFloat);
+   q.ax=r1(((r.left+r.right)/2-(tr[0]||0)-cr.left)/cr.width*100);q.ay=r1(((r.top+r.bottom)/2-(tr[1]||0)-cr.top)/cr.height*100);q.x=0;q.y=0}
+  q.absfix=1;changed=1});
+ if(changed){MIGHPIC=1;sv();render();MIGHPIC=0}}
 const DRC={};
 function digitRatio(cs,ow){const fs=parseFloat(cs.fontSize)||20,key=[cs.fontFamily,cs.fontWeight,cs.fontStyle,ow,Math.round(fs)].join('|');if(DRC[key]!=null)return DRC[key];
  const W=520,H=300,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle=x.strokeStyle='#000';x.font=`${cs.fontStyle} ${cs.fontWeight} 180px ${cs.fontFamily}`;x.textBaseline='alphabetic';
@@ -322,7 +352,7 @@ function digitRatio(cs,ow){const fs=parseFloat(cs.fontSize)||20,key=[cs.fontFami
  const d=x.getImageData(0,0,W,H).data,ink=new Uint8Array(W*H);let A=0,y0=H,y1=0;for(let i=0;i<W*H;i++)if(d[i*4]<128){ink[i]=1;A++;const yy=(i/W)|0;if(yy<y0)y0=yy;if(yy>y1)y1=yy}
  let P=0;for(let y=1;y<H-1;y++)for(let xx=1;xx<W-1;xx++){const i=y*W+xx;if(ink[i]&&(!ink[i-1]||!ink[i+1]||!ink[i-W]||!ink[i+W]))P++}
  return DRC[key]={r:A&&P?2*A/P/(y1-y0+1):.17,h:A?(y1-y0+1)/180:.72,off:A?(y1+1-220)/180:0}}
-function divFit(){const ds=document.querySelectorAll('#prev .dv');if(!ds.length)return;const q=T.P.dv||(T.P.dv=mk(0));q.x=0;q.aw=null;applyDivider();if(T.simple&&!OPT){ds.forEach(d=>{if(q.ay!=null)d.style.top=`calc(${q.ay}% + ${q.y||0}mm)`});return}
+function divFit(){const ds=document.querySelectorAll('#prev .dv');if(!ds.length)return;const q=T.P.dv||(T.P.dv=mk(0));q.x=0;q.aw=null;applyDivider();if(T.simple&&!OPT){ds.forEach(d=>{if(q.ay!=null)d.style.top=`calc(${q.ay}% + ${q.y||0}mm)`;if(typeof clampFitEl==='function')clampFitEl(d,true)});return}
  /* Hand-placed divider: q.y is its absolute top in mm from the ticket top.
     Never recompute it from the header/items, so it stays exactly where kept.
     But a stale hand spot from a bigger layout/model can sit outside this
@@ -358,19 +388,84 @@ function descFitEl(e){const k=e.dataset.k;if(k!=='n'&&k!=='a')return null;const 
  e.style.setProperty('--f',1);const ref=descRefEl(e),cell=e.closest('.cell');if(!ref||!cell)return null;
  const rr=ref.getBoundingClientRect(),cr=cell.getBoundingClientRect(),r=e.getBoundingClientRect();
  if(rr.width<1||cr.width<1)return null;
- const B=T.s!=='none'&&T.on!=='p',bi=Array.isArray(T.bi)?T.bi:[0,0,0,0],bw=B?(+T.w||0):0;
- let L=cr.left+(B?(bi[3]||0)+bw:0)*u,R=cr.right-(B?(bi[1]||0)+bw:0)*u;
+ const A=cellAllow(cell);let L=A.l,R=A.r;
  if(ref!==cell){L=Math.max(L,rr.left);R=Math.min(R,rr.right)}
- const cx=(r.left+r.right)/2,maxLen=Math.max(0,2*Math.min(cx-L,R-cx));
+ const cx=(r.left+r.right)/2,P=cellPadRect(cell);
+ if(cx>=P.l&&cx<=P.r){L=Math.max(L,P.l);R=Math.min(R,P.r)}
+ const centreLen=2*Math.min(cx-L,R-cx),
+ maxLen=Math.max(0,(centreLen>0?centreLen:(R-L))-.8*u);
  const nat=Math.max(1,e.scrollWidth),target=Math.min(q.dl/100*rr.width,rr.width);
  let sc=Math.min(2.5,Math.max(.35,target/nat));
  if(nat*sc>maxLen)sc=Math.max(.1,maxLen/nat);/* floor: border past centre must not vanish it */
  e.style.setProperty('--w',sc);e.__dlw=nat*sc;return e.__dlw}
 function descFitAll(){document.querySelectorAll('#prev .pt.n,#prev .pt.a').forEach(descFitEl)}
-function fit(){const els=[...document.querySelectorAll('#prev .pt.hd,#prev .pt.n,#prev .pt.a,#prev .pt.z,#prev .pt.o,#prev .pt.p,#prev .pt.bt')];els.forEach(e=>e.style.setProperty('--f',1));const mks=[...document.querySelectorAll('#prev .mk')];mks.forEach(m=>m.style.display='none');const pc=new Map(),info=els.map(e=>{const c=e.parentElement;let av=pc.get(c);if(av===undefined){const cs=getComputedStyle(c);av=c.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);pc.set(c,av)}const dlw=descFitEl(e);return{e,c,av,dl:dlw!=null,w:dlw!=null?dlw:e.scrollWidth*(T.P[e.dataset.k].w/100)}});
- const grp=new Map();info.forEach(o=>{if(o.c.classList.contains('gr')){if(!grp.has(o.c))grp.set(o.c,[]);grp.get(o.c).push(o)}else if(!o.dl&&o.w>o.av)o.e.style.setProperty('--f',Math.max(.15,o.av/o.w*.98))});
- grp.forEach((arr,c)=>{const n=c.children.length,gap=(parseFloat(getComputedStyle(c).columnGap)||0)*Math.max(0,n-1),sum=arr.reduce((s,o)=>s+o.w,0),bar=[...c.children].filter(x=>x.classList.contains('b')).reduce((s,x)=>s+x.offsetWidth,0),av=arr[0].av-gap-bar;if(sum>av)arr.forEach(o=>{if(!o.dl)o.e.style.setProperty('--f',Math.max(.15,av/sum*.98))})});
- mks.forEach(m=>m.style.display='');autoFit()}
+function fit(){document.querySelectorAll('#prev .cell .pt,#prev .cell .dv').forEach(e=>{e.style.translate='';e.style.scale=''});const els=[...document.querySelectorAll('#prev .pt.hd,#prev .pt.n,#prev .pt.a,#prev .pt.z,#prev .pt.o,#prev .pt.p,#prev .pt.bt')];els.forEach(e=>e.style.setProperty('--f',1));const mks=[...document.querySelectorAll('#prev .mk')];mks.forEach(m=>m.style.display='none');const pc=new Map(),ac=new Map(),
+ allowOf=e=>{const cell=e.closest('.cell');if(!cell)return null;if(!ac.has(cell))ac.set(cell,cellAllow(cell));return ac.get(cell)},
+ info=els.map(e=>{const c=e.parentElement;let av=pc.get(c);if(av===undefined){const cs=getComputedStyle(c);av=c.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);pc.set(c,av)}
+  const dlw=descFitEl(e),r=e.getBoundingClientRect(),A=allowOf(e),q=T.P[e.dataset.k]||{};
+  /* old-price mark is 104% of the price width; stroke/shadow/glyph ink can
+     paint a little outside the box, so keep a small safety inside border */
+  const extra=((q.ow||0)/2+(q.sh?.5:0)+.4)*u,mark=e.dataset.k==='o'&&T.P.om&&T.P.om.on?1.04:1;
+  let maxW=r.width>av?av*.98:av,maxH=1e9;
+  if(A){const cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2,P=cellPadRect(e.closest('.cell')),
+   AL=cx>=P.l&&cx<=P.r?Math.max(A.l,P.l):A.l,AR=cx>=P.l&&cx<=P.r?Math.min(A.r,P.r):A.r,
+   AT=A.t,AB=A.b,
+   cw=2*Math.min(cx-AL,AR-cx),ch=2*Math.min(cy-AT,AB-cy);
+   maxW=Math.min(maxW,Math.max(0,(cw>0?cw:AR-AL)-2*extra)/mark);
+   maxH=Math.max(0,(ch>0?ch:AB-AT)-2*extra)}
+  return{e,c,av,dl:dlw!=null,w:dlw!=null?dlw:r.width,h:r.height,maxW,maxH}});
+ const setF=(o,f)=>{if(!o.dl)o.e.style.setProperty('--f',Math.max(.02,Math.min(1,f)))};
+ const grp=new Map();info.forEach(o=>{if(o.c.classList.contains('gr')){if(!grp.has(o.c))grp.set(o.c,[]);grp.get(o.c).push(o)}
+  else setF(o,Math.min(o.w>0?o.maxW/o.w:1,o.h>0?o.maxH/o.h:1))});
+ grp.forEach((arr,c)=>{const n=c.children.length,gap=(parseFloat(getComputedStyle(c).columnGap)||0)*Math.max(0,n-1),sum=arr.reduce((s,o)=>s+o.w,0),bar=[...c.children].filter(x=>x.classList.contains('b')).reduce((s,x)=>s+x.offsetWidth,0),av=arr[0].av-gap-bar;
+  arr.forEach(o=>setF(o,Math.min(sum>av?av/sum*.98:1,o.w>0?o.maxW/o.w:1,o.h>0?o.maxH/o.h:1)))});
+ mks.forEach(m=>m.style.display='');autoFit();clampFitAll()}
+/* Final border guard for every part (text, picture, logo, barcode, divider):
+   shrink around its centre if it is bigger than the allowed rect, then shift
+   the smallest amount needed if its centre was placed/moved outside the
+   border (e.g. border dragged in past it). Stored hand positions are not
+   changed; this is visual fit only, same in Preview and Print. */
+function clampFitEl(e,reset,pad){const cell=e.closest&&e.closest('.cell');if(!cell)return;
+ if(reset){e.style.translate='';e.style.scale=''}
+ let r=e.getBoundingClientRect();if(r.width<1&&r.height<1)return;
+ let A=cellAllow(cell);const q=T.P[e.dataset.k]||{};
+ if(e.classList.contains('pic')&&!q.x&&!q.y&&((e.classList.contains('hpic')&&q.ax===50&&q.aw===96)||(e.classList.contains('logo')&&q.ax===12&&q.aw===18))){
+  const P=cellPadRect(cell);A={l:Math.max(A.l,P.l),r:Math.min(A.r,P.r),t:Math.max(A.t,P.t),b:Math.min(A.b,P.b)};
+  A.w=Math.max(0,A.r-A.l);A.h=Math.max(0,A.b-A.t)}
+ const isTxt=/^(hd|h\d+|n|a|z|o|p)$/.test(e.dataset.k)||e.classList.contains('bt');
+ if(pad&&isTxt){const P=cellPadRect(cell),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2;
+  if(cx>=P.l&&cx<=P.r){A.l=Math.max(A.l,P.l);A.r=Math.min(A.r,P.r)}
+  A.w=Math.max(0,A.r-A.l);A.h=Math.max(0,A.b-A.t)}
+ /* Price-list column guard: letter-spacing is fixed mm and does not shrink
+    with the fit font, so a spaced packing/name/price line could cross its
+    list column into the next column (packing over old/new price) while
+    still inside the ticket border. If the part centre is in its column,
+    shrink it to that column width; shifting below still uses only the
+    border/padding rect, so hand-dragging the centre into another column
+    is still allowed. */
+ let shrinkW=A.w,shrinkH=A.h;
+ if(pad&&isTxt){const rc=e.closest('.rc');if(rc){const rr=rc.getBoundingClientRect(),cx=(r.left+r.right)/2;
+  if(cx>=rr.left&&cx<=rr.right)shrinkW=Math.min(shrinkW,Math.max(0,Math.min(A.r,rr.right)-Math.max(A.l,rr.left)))}}
+ let extra=isTxt?((q.ow||0)/2+(q.sh?.5:0)+.4)*u:0;
+ extra*=parseFloat((e.style.scale||'').trim().split(/\s+/)[0])||1;/* stroke/shadow scale with the part */
+ const exp=rr=>{let l=rr.left-extra,rt=rr.right+extra,t=rr.top-extra,b=rr.bottom+extra;
+  if(e.dataset.k==='o'){const mk=e.querySelector('.mk');if(mk){const mr=mk.getBoundingClientRect();l=Math.min(l,mr.left);rt=Math.max(rt,mr.right);t=Math.min(t,mr.top);b=Math.max(b,mr.bottom)}}
+  return{left:l,right:rt,top:t,bottom:b,width:rt-l,height:b-t}};
+ let x=exp(r),cdx=0,cdy=0;
+ if(x.width>shrinkW||x.height>shrinkH){const sc=Math.max(.01,Math.min(shrinkW/Math.max(1,x.width),shrinkH/Math.max(1,x.height))),
+  cur=(e.style.scale||'').trim().split(/\s+/).map(parseFloat),cx0=(r.left+r.right)/2,cy0=(r.top+r.bottom)/2,colShrink=shrinkW<A.w&&x.width>shrinkW;
+  e.style.scale=((cur[0]||1)*sc)+' '+((cur[1]||cur[0]||1)*sc);extra*=sc;r=e.getBoundingClientRect();x=exp(r);
+  /* CSS scale origin is the layout box centre, which for an absolute
+     part is offset from its visual centre, so column shrinking alone
+     would shift the part right/down. Put its centre back where it was. */
+  if(colShrink){cdx=cx0-(r.left+r.right)/2;cdy=cy0-(r.top+r.bottom)/2;
+   x.left+=cdx;x.right+=cdx;x.top+=cdy;x.bottom+=cdy}}
+ let dx=cdx,dy=cdy;
+ if(x.left<A.l)dx+=A.l-x.left;else if(x.right>A.r)dx+=A.r-x.right;
+ if(x.top<A.t)dy+=A.t-x.top;else if(x.bottom>A.b)dy+=A.b-x.bottom;
+ if(dx||dy){const cur=(e.style.translate||'').trim().split(/\s+/).map(parseFloat);
+  e.style.translate=((cur[0]||0)+dx)+'px '+((cur[1]||0)+dy)+'px'}}
+function clampFitAll(){document.querySelectorAll('#prev .cell .pt,#prev .cell .dv').forEach(e=>clampFitEl(e,false,true))}
 function autoFit(){const cins=[...document.querySelectorAll('#prev .cin')];cins.forEach(c=>{c.style.transform='';c.querySelectorAll('.pt').forEach(e=>{e.style.translate='';e.style.scale='';e.__af=null})});if(T.simple&&!OPT)return;/* frozen: no auto-fit, de-overlap, snap or clamp after placement */
  const B=T.s!=='none'&&T.on!=='p',m=v=>Math.max(0,v)*u;
  const md=e=>{const a=(T.P[e.dataset.k]||{}).af||'';return a==='off'?{x:0,y:0}:a==='wh'?{x:1,y:1}:a==='w'?{x:1,y:0}:a==='h'?{x:0,y:1}:{x:1,y:T.afw?0:1}};
@@ -520,7 +615,7 @@ function drawMeasure(el){const box=$('measure');if(!box)return;if(!$('sm').check
  el=el&&el.isConnected?el:resolveActive();if(!el){box.innerHTML='';return}
  const cell=el.closest('.cell');if(!cell){box.innerHTML='';return}
  const cells=[...document.querySelectorAll('#prev .cell')];activeCellIdx=Math.max(0,cells.indexOf(cell));activeEl=el;activeKey=el.dataset.k;
- const cr=cell.getBoundingClientRect(),B=T.s!=='none'&&T.on!=='p',bi=T.bi||[0,0,0,0],bw=+T.w||0,ti=B?[bi[0]+bw,bi[1]+bw,bi[2]+bw,bi[3]+bw]:[0,0,0,0],c={left:cr.left+ti[3]*u,top:cr.top+ti[0]*u,right:cr.right-ti[1]*u,bottom:cr.bottom-ti[2]*u,width:cr.width-(ti[3]+ti[1])*u,height:cr.height-(ti[0]+ti[2])*u};let r=el.getBoundingClientRect();
+ const A=cellAllow(cell),c={left:A.l,top:A.t,right:A.r,bottom:A.b,width:A.w,height:A.h};let r=el.getBoundingClientRect();
  if(r.width<1&&el.dataset.k!=='dv'){box.innerHTML='';return}
  if(el.dataset.k==='dv')r={left:r.left,right:r.right,top:r.top,bottom:r.top,width:r.width,height:0};
  const m=measureCalc(r,c),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2,ccx=(c.left+c.right)/2,ccy=(c.top+c.bottom)/2,mm=v=>r1(v).toFixed(1);
@@ -552,14 +647,14 @@ function startHandle(h,e){const t=target();if(!t)return;const r=t.r;HD={h,kind:t
  if(t.kind==='part'){const _e=resolveActive(t.k)||document.querySelector(`#prev [data-k="${t.k}"]`);syncEl(_e);const q=T.P[t.k];HD.q0={x:q.x,y:q.y,s:q.s,w:q.w,h:q.h,aw:q.aw,dl:q.dl==null?null:q.dl};HD.refW=_e&&descRefEl(_e)?descRefEl(_e).getBoundingClientRect().width:0;HD.nat=_e?descNat(_e):0;HD.bounds=_e&&typeof dragBounds==='function'?dragBounds(_e):null}else if(t.kind==='multi'){HD.U=t.r;HD.items=[...SEL].map(k=>{const e=resolveActive(k)||document.querySelector(`#prev [data-k="${k}"]`);syncEl(e);if(!e)return null;const r=e.getBoundingClientRect(),q=T.P[k];return{k,q0:{x:q.x,y:q.y,s:q.s,w:q.w,h:q.h,dl:q.dl==null?null:q.dl},refW:descRefEl(e)?descRefEl(e).getBoundingClientRect().width:0,nat:descNat(e),r:{left:r.left,right:r.right,top:r.top,bottom:r.bottom}}}).filter(Boolean)}else if(t.kind==='bd')HD.i0=T.bi.slice();else HD.m0=T.m.slice()}
 ov.addEventListener('pointerdown',e=>{const hd=e.target.closest('.hdl');if(hd){e.preventDefault();blurA();stop();startHandle(hd.dataset.h,e);return}const b=e.target.closest('button');if(!b||!b.fn)return;e.preventDefault();stop();const k=e.shiftKey?5:1;b.fn(k);tm=setTimeout(()=>{iv=setInterval(()=>b.fn(k),110)},400)});window.addEventListener('pointerup',stop);
 $('prev').addEventListener('scroll',place);window.addEventListener('resize',place);
-const ap=(k,q)=>document.querySelectorAll(`[data-k="${k}"]`).forEach(p=>{p.style.setProperty('--s',q.s/100);p.style.setProperty('--w',q.w/100);p.style.setProperty('--h',q.h/100);p.style.setProperty('--x',q.x+'mm');p.style.setProperty('--y',q.y+'mm');if(k==='n'||k==='a')descFitEl(p);if(k==='dv'){q.x=0;q.aw=null;p.style.top=(T.simple&&q.ay!=null?`calc(${q.ay}% + ${q.y||0}mm)`:q.y+'mm');const i=dvInset();p.style.left=i+'mm';p.style.right=i+'mm'}}),gd=(id,v,a)=>{const e=$(id);e.style.display=v==null?'none':'block';if(v!=null)Object.assign(e.style,a)};
+const ap=(k,q)=>document.querySelectorAll(`[data-k="${k}"]`).forEach(p=>{p.style.setProperty('--s',q.s/100);p.style.setProperty('--w',q.w/100);p.style.setProperty('--h',q.h/100);p.style.setProperty('--x',q.x+'mm');p.style.setProperty('--y',q.y+'mm');if(k==='n'||k==='a')descFitEl(p);if(k==='dv'){q.x=0;q.aw=null;p.style.top=(T.simple&&q.ay!=null?`calc(${q.ay}% + ${q.y||0}mm)`:q.y+'mm');const i=dvInset();p.style.left=i+'mm';p.style.right=i+'mm'}if(typeof clampFitEl==='function')clampFitEl(p,true)}),gd=(id,v,a)=>{const e=$(id);e.style.display=v==null?'none':'block';if(v!=null)Object.assign(e.style,a)};
 const syncEl=el=>{try{if(!el||!el.dataset||!el.dataset.k)return;const k=el.dataset.k,q=T.P[k];if(!q)return;if(T.simple&&!OPT){q.hand=1;q.frozen=1;document.querySelectorAll(`#prev .cell .pt[data-k="${k}"]`).forEach(e=>{e.style.translate='';e.style.scale='';e.__af=null});ap(k,q);return}
  /* Bake the auto-fit spot into q ONCE, then clear the auto-fit translate/scale on
     EVERY ticket's copy of this part. Leaving it on other tickets double-transforms
     them (q plus their old translate/scale) and made drags in ticket 2+ jump. */
  if(el.__af){const a=el.__af,f=25.4/96;q.x=r1(a.tx*f+(q.x||0)*a.sx);q.y=r1(a.ty*f+(q.y||0)*a.sy);q.w=cl(r1((q.w||100)*a.sx),10,800);q.h=cl(r1((q.h||100)*a.sy),10,800)}
  document.querySelectorAll(`#prev .cell .pt[data-k="${k}"]`).forEach(e=>{e.style.translate='';e.style.scale='';e.__af=null});ap(k,q)}catch(e){}};
-function updFrames(){document.querySelectorAll('.bx').forEach(e=>{e.style.cssText=frameCss(+e.dataset.i,+e.dataset.j)})}
+function updFrames(){document.querySelectorAll('.bx').forEach(e=>{e.style.cssText=frameCss(+e.dataset.i,+e.dataset.j)});const ep=effPad();document.querySelectorAll('#prev .cell').forEach(c=>c.style.padding=`${ep[0]}mm ${ep[1]}mm ${ep[2]}mm ${ep[3]}mm`);if(typeof clampFitAll==='function')clampFitAll()}
 function hmove(e){const d=HD,dx=e.clientX-d.x0,dy=e.clientY-d.y0,f=d.f,W0=d.W0,H0=d.H0,h=d.h,hx=h.includes('e')?1:h.includes('w')?-1:0,hy=h.includes('s')?1:h.includes('n')?-1:0,corner=hx&&hy,mv=h==='mv',fct=corner?cl(1+((hx*dx)/W0+(hy*dy)/H0)/2,.15,4):1,dxm=dx*f,dym=dy*f;
  if(d.kind==='part'){const q=T.P[d.k],q0=d.q0;q.hand=1;
   if(mv){let mx=dxm,my=dym;if(d.bounds){const cx2=(a,z,v)=>a>z?v:cl(v,a,z);mx=cx2(d.bounds.minX*f,d.bounds.maxX*f,mx);my=cx2(d.bounds.minY*f,d.bounds.maxY*f,my)}q.x=r1(q0.x+mx);q.y=r1(q0.y+my)}
@@ -572,7 +667,7 @@ function hmove(e){const d=HD,dx=e.clientX-d.x0,dy=e.clientY-d.y0,f=d.f,W0=d.W0,H
   if(mv){i[3]=i0[3]+dxm;i[1]=i0[1]-dxm;i[0]=i0[0]+dym;i[2]=i0[2]-dym}
   else if(corner){if(hx>0)i[1]=i0[1]-gw;else i[3]=i0[3]-gw;if(hy>0)i[2]=i0[2]-gh;else i[0]=i0[0]-gh}
   else if(hx>0)i[1]=i0[1]-dxm;else if(hx<0)i[3]=i0[3]+dxm;else if(hy>0)i[2]=i0[2]-dym;else i[0]=i0[0]+dym;
-  T.bi=i.map(v=>cl(r1(v),-150,150));updFrames();applyDivider();descFitAll()}
+  T.bi=i.map(v=>cl(r1(v),-150,150));updFrames();applyDivider();descFitAll();clampFitAll()}
  else if(d.kind==='multi'){const U=d.U,fx=corner?fct:hx?Math.max(.1,(W0+hx*dx)/W0):1,fy=corner?fct:hy?Math.max(.1,(H0+hy*dy)/H0):1,ex=hx>0?U.left:hx<0?U.right:null,ey=hy>0?U.top:hy<0?U.bottom:null;
   d.items.forEach(it=>{const q=T.P[it.k],q0=it.q0;q.hand=1;it.fxEff=null;if(it.k==='dv'){q.x=0;q.aw=null;q.h=q0.h}else if(corner){if(/^i\d+$/.test(it.k)){q.w=cl(Math.round(q0.w*fct),10,800);q.h=cl(Math.round(q0.h*fct),10,800)}else q.s=cl(Math.round(q0.s*fct),20,600);if((it.k==='n'||it.k==='a')&&q0.dl!=null&&it.refW>0&&it.nat>0){const nn=it.nat*(q.s/Math.max(1,q0.s)),tg=Math.min(q0.dl/100*it.refW,it.refW),sc2=Math.min(2.5,Math.max(.35,tg/nn));it.fxEff=Math.min(nn*sc2,it.refW)/Math.max(1,it.r.right-it.r.left)}}else if(hx){if((it.k==='n'||it.k==='a')&&it.refW>0){const nw=(q0.dl!=null?q0.dl/100*it.refW:(it.r.right-it.r.left))*fx;q.dl=cl(r1(nw/it.refW*100),1,100);it.fxEff=Math.min(nw,it.refW,Math.max(it.nat*.35,Math.min(it.nat*2.5,nw)))/Math.max(1,it.r.right-it.r.left)}else q.w=cl(Math.round(q0.w*fx),10,800)}else q.h=cl(Math.round(q0.h*fy),10,800);
    let ddx=0,ddy=0;if(ex!=null){const cx=(it.r.left+it.r.right)/2;ddx=(ex+(cx-ex)*(it.fxEff||fx))-cx}if(ey!=null){const cy=(it.r.top+it.r.bottom)/2;ddy=(ey+(cy-ey)*fy)-cy}
@@ -593,7 +688,7 @@ function lineHit(e){const x=e.clientX,y=e.clientY,t=6,g=document.querySelector('
  const gr=()=>{if(!g)return;const r=g.getBoundingClientRect(),s=nearSides({left:r.left+T.m[3]*u,top:r.top+T.m[0]*u,right:r.right-T.m[1]*u,bottom:r.bottom-T.m[2]*u},x,y,t);if(s)return{k:'grid',h:s}};
  return GS()==='grid'?(gr()||bd()):(bd()||gr())}
 const pickSel=k=>{$('ps').value=k;activeKey=k;SEL=new Set([k]);pui();mark();place()};
-const dragBounds=el=>{try{const r=el.getBoundingClientRect(),c=el.closest('.cell');if(!c)return null;const cr=c.getBoundingClientRect(),B=T.s!=='none'&&T.on!=='p',bi=T.bi||[0,0,0,0],w=+T.w||0,ti=B?[bi[0]+w,bi[1]+w,bi[2]+w,bi[3]+w]:[0,0,0,0];return{minX:cr.left+ti[3]*u-r.left,maxX:cr.right-ti[1]*u-r.right,minY:cr.top+ti[0]*u-r.top,maxY:cr.bottom-ti[2]*u-r.bottom}}catch(e){return null}};
+const dragBounds=el=>{try{const r=el.getBoundingClientRect(),c=el.closest('.cell');if(!c)return null;const A=cellAllow(c);return{minX:A.l-r.left,maxX:A.r-r.right,minY:A.t-r.top,maxY:A.b-r.bottom}}catch(e){return null}};
 const dragBoundsMulti=(ks,cell)=>{const bs=ks.filter(kk=>kk!=='dv').map(kk=>{const e=(cell&&cell.querySelector(`[data-k="${kk}"]`))||document.querySelector(`#prev [data-k="${kk}"]`);return e?dragBounds(e):null}).filter(Boolean);if(!bs.length)return null;return{minX:Math.max(...bs.map(b=>b.minX)),maxX:Math.min(...bs.map(b=>b.maxX)),minY:Math.max(...bs.map(b=>b.minY)),maxY:Math.min(...bs.map(b=>b.maxY))}};
 const clampDrag=(d,dx,dy)=>{const b=d&&d.bounds;if(!b)return[dx,dy];const f=25.4/96,cx=(a,z,v)=>a>z?v:cl(v,a,z);return[cx(b.minX*f,b.maxX*f,dx),cx(b.minY*f,b.maxY*f,dy)]};
 $('prev').addEventListener('pointerdown',e=>{if(!$('sm').checked||test)return;
