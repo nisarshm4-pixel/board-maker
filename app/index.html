@@ -44,7 +44,7 @@ button{cursor:pointer;background:var(--ac);color:#fff;border:0;font-weight:bold;
 .board .pic img{max-height:calc(var(--s)*36cqh)}.board .n{font-size:calc(var(--s)*var(--f,1)*min(8cqh,7cqw))}.board .a{font-size:calc(var(--s)*var(--f,1)*min(7cqh,6cqw))}
 .board .p{font-size:calc(var(--s)*var(--f,1)*min(30cqh,14cqw))}.board .o{font-size:calc(var(--s)*var(--f,1)*min(8cqh,8cqw))}.board .b{height:calc(var(--s)*12cqh*var(--bns,1))}
 .lbd{justify-content:flex-start;gap:1mm}.lst{flex:1;min-height:0;width:100%;display:grid;margin-top:26cqh}
-.rw{container-type:size;display:grid;grid-template-columns:1fr 18% 26%;align-items:center;border-top:.3mm solid #000;min-width:0}
+.rw{container-type:size;display:grid;grid-template-columns:1fr 18% 26%;align-items:center;border-top:.3mm solid transparent;min-width:0}.rw::before{content:'';position:absolute;top:-.3mm;left:min(var(--rwi,0mm),50%);right:min(var(--rwi,0mm),50%);border-top:.3mm solid #000;pointer-events:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .rc{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;height:100%;overflow:visible}.rc.nm{align-items:flex-start;padding-left:2mm}
 .lbd .pic img{max-height:calc(var(--s)*16cqh)}.lbd .rw .n{font-size:calc(var(--s)*var(--f,1)*min(34cqh,4.2cqw))}.lbd .rw .a{font-size:calc(var(--s)*var(--f,1)*min(26cqh,3.2cqw))}.lbd .rw .z{font-size:calc(var(--s)*var(--f,1)*min(22cqh,3cqw))}.lbd .rw .o{font-size:calc(var(--s)*var(--f,1)*min(26cqh,4cqw))}.lbd .rw .p{font-size:calc(var(--s)*var(--f,1)*min(46cqh,8cqw))}
 .cs{height:.74em;height:calc(1cap*1.03);aspect-ratio:1.898;width:auto;display:inline-block;vertical-align:baseline;margin-right:.12em}
@@ -215,7 +215,11 @@ const ens=()=>{delete T.sty;if(!['l','r','c','m'].includes(T.lp))T.lp='m';normPi
    sides from the larger of ticket padding and border inset+thickness. */
 const dvInset=()=>{const bi=Array.isArray(T.bi)?T.bi:[0,0,0,0],bw=(T.s!=='none'&&T.on!=='p')?(+T.w||0):0;return Math.max(0,+T.pd||0,bw?Math.max(bi[1]||0,bi[3]||0)+bw:0)};
 const dvCss=()=>{const i=dvInset();return `left:${i}mm;right:${i}mm`};
-const applyDivider=()=>{document.querySelectorAll('#prev .dv').forEach(d=>{const i=dvInset();d.style.left=i+'mm';d.style.right=i+'mm';d.style.borderTopWidth=Math.max(.45,+T.w||.4)+'mm'})};
+/* Price-list row lines use the same inset as the header divider. Rows sit
+   inside the cell padding, so subtract it: the line ends at the same
+   left/right point as the divider, inside the border. */
+const rowInset=()=>Math.max(0,dvInset()-(+T.pd||0));
+const applyDivider=()=>{const i=dvInset();document.querySelectorAll('#prev .dv').forEach(d=>{d.style.left=i+'mm';d.style.right=i+'mm';d.style.borderTopWidth=Math.max(.45,+T.w||.4)+'mm'});document.querySelectorAll('#prev .lst').forEach(l=>l.style.setProperty('--rwi',rowInset()+'mm'))};
 /* Simple hand place: ax/ay are the part centre as % of its ticket (or list row).
    x/y are only the user's extra mm move. Nothing recalculates these after placement. */
 function simpleDefault(k,ls){
@@ -300,7 +304,7 @@ function render(){
   if(B&&T.on!=='t')out+=`<div class="frm" style="inset:${mt}mm ${mr}mm ${mb}mm ${ml}mm;border:${bd};border-radius:${T.r}mm"></div>`;
   const ch2=its.slice(i*per,i*per+per),cs=`<div class="cell ${LS?'lbd ':''}${T.hl==='lp'?'lp ':''}${cb?'':'gd'}" style="padding:${T.pd}mm;border-radius:${cb?T.r:0}mm;overflow:hidden"><div class="cin">`;
   out+=cutH(LS?Math.ceil(ch2.length/N):ch2.length);
-  if(LS)for(let c=0;c<cols*rows;c++){const g=ch2.slice(c*N,c*N+N);if(!g.length)break;out+=(cb?frame(c):'')+cs+top+dvh+`<div class="lst" style="grid-template-rows:repeat(${N},1fr)">`+g.map(r=>{const f=FLD(r);if(!T.gr.length)return`<div class="rw"><div class="rc nm">${f.n}${f.a}${f.z}${f.b}</div><div class="rc">${f.o}</div><div class="rc">${f.p}</div></div>`;const ln=GL(f,true);return`<div class="rw gi" style="--L:${Math.max(1,ln.length)}">${ln.join('')}</div>`}).join('')+'</div></div></div>'}
+  if(LS)for(let c=0;c<cols*rows;c++){const g=ch2.slice(c*N,c*N+N);if(!g.length)break;out+=(cb?frame(c):'')+cs+top+dvh+`<div class="lst" style="grid-template-rows:repeat(${N},1fr);--rwi:${rowInset()}mm">`+g.map(r=>{const f=FLD(r);if(!T.gr.length)return`<div class="rw"><div class="rc nm">${f.n}${f.a}${f.z}${f.b}</div><div class="rc">${f.o}</div><div class="rc">${f.p}</div></div>`;const ln=GL(f,true);return`<div class="rw gi" style="--L:${Math.max(1,ln.length)}">${ln.join('')}</div>`}).join('')+'</div></div></div>'}
   else ch2.forEach((r,idx)=>{out+=(cb?frame(idx):'')+cs+top+dvh+GL(FLD(r),false).join('')+'</div></div>'});
   if(sm)for(let q=(LS?Math.ceil(ch2.length/N):ch2.length);q<cols*rows;q++)out+='<div class="ph"></div>';
   out+='</div>'}
