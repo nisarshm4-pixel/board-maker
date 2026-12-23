@@ -212,8 +212,11 @@ const hkey=id=>id===1?'hd':'h'+id,saveH=()=>S.set('bm_hdrs',JSON.stringify(HDRS)
 const normPics=()=>{let ch=0;const any=PICS.some(x=>x.role==='pic'||x.role==='logo');PICS.forEach((x,i)=>{if(x.role!=='pic'&&x.role!=='logo'){x.role=(!any&&PICS.length>1&&i===0)?'logo':'pic';ch=1}});if(ch)try{savePics()}catch(e){}};
 const ens=()=>{delete T.sty;if(!['l','r','c','m'].includes(T.lp))T.lp='m';normPics();PICS.forEach(x=>T.P['i'+x.id]||(T.P['i'+x.id]=mk(0)));HDRS.forEach(h=>T.P[hkey(h.id)]||(T.P[hkey(h.id)]=mk(1)));HDRS.forEach((h,i)=>{if(!i||T.hl==='m')return;const q=T.P[hkey(h.id)],a=T.P[hkey(HDRS[0].id)];if(q&&a&&Math.abs((q.x||0)-(a.x||0))<2&&Math.abs((q.y||0)-(a.y||0))<2)q.y=(a.y||0)+i*18});T.P.om||(T.P.om=mk(0));T.P.dv||(T.P.dv=mk(0));T.P.bd||(T.P.bd=mk(0));T.P.grid||(T.P.grid=mk(0));if(!Array.isArray(T.bi)||T.bi.length!=4||T.bi.some(v=>typeof v!=='number'||isNaN(v)))T.bi=[0,0,0,0];if(!Array.isArray(T.gr))T.gr=[];if(T.xw!=null&&(typeof T.xw!=='number'||isNaN(T.xw)))T.xw=null;Object.values(T.P).forEach(z=>{if(z){z.hand=1;z.frozen=1;if(z.ax===undefined)z.ax=null;if(z.ay===undefined)z.ay=null;if(z.aw===undefined)z.aw=null;if(!(typeof z.dl==='number'&&isFinite(z.dl)&&z.dl>0))z.dl=null;else z.dl=Math.min(100,z.dl)}})};
 /* Divider length always follows the left/right border: equal inset on both
-   sides from the larger of ticket padding and border inset+thickness. */
-const dvInset=()=>{const bi=Array.isArray(T.bi)?T.bi:[0,0,0,0],bw=(T.s!=='none'&&T.on!=='p')?(+T.w||0):0;return Math.max(0,+T.pd||0,bw?Math.max(bi[1]||0,bi[3]||0)+bw:0)};
+   sides from the larger of ticket padding, ticket border inset+thickness
+   (Each ticket/Both) and page border thickness (Whole page/Both: the page
+   frame sits at the margin, level with the edge ticket, so with padding
+   smaller than the thickness the line would cross the page border). */
+const dvInset=()=>{const bi=Array.isArray(T.bi)?T.bi:[0,0,0,0],w=T.s!=='none'?(+T.w||0):0,ticket=(T.on!=='p'&&w)?Math.max(bi[1]||0,bi[3]||0)+w:0,page=T.on!=='t'?w:0;return Math.max(0,+T.pd||0,ticket,page)};
 const dvCss=()=>{const i=dvInset();return `left:${i}mm;right:${i}mm`};
 /* Price-list row lines use the same inset as the header divider. Rows sit
    inside the cell padding, so subtract it: the line ends at the same
