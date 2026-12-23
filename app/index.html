@@ -267,8 +267,8 @@ async function xl(buf){if(typeof DecompressionStream==='undefined')throw Error('
 let fname='',lastSaved=null,HASBC=false;const say=(t,c)=>{$('stat').textContent=t;$('stat').className=c||''};
 $('fb').onclick=()=>$('file').click();
 $('file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>30e6)return say('File is too large (over 30 MB).','bad');if(/\.xls$/i.test(f.name))return say('Old .xls is not supported – save as .xlsx or CSV.','bad');fname=f.name;const r=new FileReader();
- if(/\.xlsx$/i.test(f.name)){r.onload=()=>xl(r.result).then(R=>{S.set('bm_sep','auto');$('data').value=R.map(x=>x.map(c=>String(c).replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n');S.set('bm_mapset','');SELX.clear();render()}).catch(er=>say('Excel error: '+er.message,'bad'));r.readAsArrayBuffer(f)}
- else{r.onload=()=>{$('data').value=r.result;S.set('bm_mapset','');SELX.clear();render()};r.readAsText(f)}};
+ if(/\.xlsx$/i.test(f.name)){r.onload=()=>xl(r.result).then(R=>{S.set('bm_sep','auto');$('data').value=R.map(x=>x.map(c=>String(c).replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n');S.set('bm_mapset','');SELX.clear();render();if(!$('sb').hidden)srender();if(!$('mb').hidden)mrender()}).catch(er=>say('Excel error: '+er.message,'bad'));r.readAsArrayBuffer(f)}
+ else{r.onload=()=>{$('data').value=r.result;S.set('bm_mapset','');SELX.clear();render();if(!$('sb').hidden)srender();if(!$('mb').hidden)mrender()};r.readAsText(f)}};
 /* ---------- columns modal ---------- */
 function mrender(){const p=parse(),R=p.R,nc=Math.min(999,R.reduce((m,r)=>Math.max(m,r.length),8)),L=i=>i+1;
 
@@ -599,11 +599,11 @@ $('prev').addEventListener('pointerdown',e=>{if(!$('sm').checked||test)return;
  if(e.shiftKey){if(SEL.has(k)&&SEL.size>1){SEL.delete(k);$('ps').value=[...SEL].pop()}else{if(['bd','grid','om'].includes(GS()))SEL=new Set();SEL.add(k);$('ps').value=k}pui();mark();place();return}
  if(SEL.has(k)&&SEL.size>1){$('ps').value=k;activeKey=k;pui();mark()}else if(GS()!==k||SEL.size>1)pickSel(k);
  const ks=[...SEL],pc=p.closest('.cell');ks.forEach(kk=>syncEl((pc&&pc.querySelector(`[data-k="${kk}"]`))||document.querySelector(`#prev [data-k="${kk}"]`)));dr={k,pid:e.pointerId,x0:e.clientX,y0:e.clientY,qx:T.P[k].x,qy:T.P[k].y,bounds:ks.length>1?dragBoundsMulti(ks,pc):dragBounds(p),multi:ks.length>1?ks.map(kk=>({k:kk,qx:T.P[kk].x,qy:T.P[kk].y})):null};ov.hidden=false;drawMeasure(p);try{$('prev').setPointerCapture(e.pointerId)}catch(x){}});
-window.addEventListener('pointermove',e=>{if(HD){if(HD.pid!=null&&e.pointerId!==HD.pid)return;hmove(e);return}if(!dr||(dr.pid!=null&&e.pointerId!==dr.pid))return;const f=25.4/96;let dx=(e.clientX-dr.x0)*f,dy=(e.clientY-dr.y0)*f;[dx,dy]=clampDrag(dr,dx,dy);
+window.addEventListener('pointermove',e=>{if(!$('sm').checked)return;if(HD){if(HD.pid!=null&&e.pointerId!==HD.pid)return;hmove(e);return}if(!dr||(dr.pid!=null&&e.pointerId!==dr.pid))return;const f=25.4/96;let dx=(e.clientX-dr.x0)*f,dy=(e.clientY-dr.y0)*f;[dx,dy]=clampDrag(dr,dx,dy);
  if(dr.multi){dr.multi.forEach(m=>{const q=T.P[m.k];q.hand=1;q.frozen=1;q.x=r1(m.qx+dx);q.y=r1(m.qy+dy);ap(m.k,q)});drawMeasure(resolveActive(dr.k));return}
  const q=T.P[dr.k];q.hand=1;q.frozen=1;q.x=dr.k==='dv'?0:r1(dr.qx+dx);if(dr.k==='dv')q.aw=null;q.y=r1(dr.qy+dy);ap(dr.k,q);drawMeasure(resolveActive(dr.k))});
 const endDrag=e=>{if(HD){if(HD.pid!=null&&e.pointerId!==HD.pid)return;if(HD.raf)cancelAnimationFrame(HD.raf);HD=null;sv();render();pui();return}if(!dr||(dr.pid!=null&&e.pointerId!==dr.pid))return;dr=null;pui();sv();render()};window.addEventListener('pointerup',endDrag);window.addEventListener('pointercancel',endDrag);
-document.addEventListener('keydown',e=>{const k=GS();const d={ArrowLeft:['x',-1],ArrowRight:['x',1],ArrowUp:['y',-1],ArrowDown:['y',1]}[e.key];if(d&&e.target.id==='ps')e.target.blur();if(!$('sm').checked||!$('mb').hidden||!$('sb').hidden||(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.target.id!=='ps')||k==='bd'||k==='grid')return;if(!d&&e.key!=='Delete')return;let ab=null;if(d){e.preventDefault();const el=resolveActive(k);const cell=el?el.closest('.cell'):document.querySelector('.cell');
+document.addEventListener('keydown',e=>{const k=GS();const d={ArrowLeft:['x',-1],ArrowRight:['x',1],ArrowUp:['y',-1],ArrowDown:['y',1]}[e.key];if(d&&e.target.id==='ps')e.target.blur();if(!$('sm').checked||!$('mb').hidden||!$('sb').hidden||(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.target.id!=='ps')||/BUTTON|SUMMARY/.test(e.target.tagName)||k==='bd'||k==='grid')return;if(!d&&e.key!=='Delete')return;let ab=null;if(d){e.preventDefault();const el=resolveActive(k);const cell=el?el.closest('.cell'):document.querySelector('.cell');
   const els=[...SEL].map(kk=>resolveActive(kk)).filter(x=>x&&x.matches('.pt'));els.forEach(syncEl);
   ab=typeof dragBoundsMulti==='function'?dragBoundsMulti([...SEL],cell):null}
  SEL.forEach(kk=>{const q=T.P[kk];if(!q)return;if(d){const el2=resolveActive(kk);q.hand=1;q.frozen=1;if(el2)syncEl(el2);let step=(kk==='dv'&&d[0]==='x')?0:d[1]*(e.shiftKey?5:1);if(ab){const f=25.4/96,lim=d[0]==='x'?(step>0?ab.maxX:ab.minX)*f:(step>0?ab.maxY:ab.minY)*f;if(step>0)step=Math.min(step,Math.max(0,lim));else step=Math.max(step,Math.min(0,lim))}q[d[0]]=cl(r1(q[d[0]]+step),-300,300)}else q.on=0});pui();sv();render()});
@@ -637,11 +637,11 @@ $('msv').onclick=()=>{const n=$('mdl').value;if(!n)return mmsg('Choose a model f
 let dc=0;$('mdel').onclick=()=>{const n=$('mdl').value;if(!n)return mmsg('Choose a model to delete.');if(!dc){dc=1;$('mdel').textContent='Click again to delete';setTimeout(()=>{dc=0;$('mdel').textContent='Delete'},3000);return}dc=0;$('mdel').textContent='Delete';delete MODELS[n];mput();mrebuild('');mmsg(`Deleted “${n}”.`)};
 /* ---------- wiring ---------- */
 rebuildPS();
-$('data').addEventListener('input',()=>SELX.clear());['cur','cm','data','sm','rowsn'].forEach(f=>$(f).addEventListener('input',render));['bs','bon','xm','dvon','af','afw','igap','pdin','pg','pon','pb','pit','psh','pf','pow','pls','paf'].forEach(f=>$(f).addEventListener('input',rd));
+$('data').addEventListener('input',()=>{SELX.clear();setTimeout(()=>{if(!$('sb').hidden)srender();if(!$('mb').hidden)mrender()},0)});['cur','cm','data','sm','rowsn'].forEach(f=>$(f).addEventListener('input',render));['bs','bon','xm','dvon','af','afw','igap','pdin','pg','pon','pb','pit','psh','pf','pow','pls','paf'].forEach(f=>$(f).addEventListener('input',rd));
 $('mth').oninput=()=>{const v=+$('mth').value;if(v>0){T.xw=cl(v,.05,5);sv();render()}};$('mauto2').onclick=()=>{T.xw=null;sv();render()};$('ps').onchange=()=>{activeKey=GS();activeCellIdx=0;activeEl=null;SEL=new Set([GS()]);pui();mark();place()};const setLay=()=>{const c=cl(Math.round(+$('lc').value)||1,1,100),r=cl(Math.round(+$('lr').value)||1,1,100),o=$('lo').value;$('lc').value=c;$('lr').value=r;$('lay').value=`${c},${r},${o},${c==1&&r==1?1:0}`;$('lcount').textContent=`${c} × ${r} = ${c*r} per page`+(c*r>1?'':' (full board)')};
 const layUI=()=>{const [c,r,o]=$('lay').value.split(',');$('lc').value=+c||1;$('lr').value=+r||1;$('lo').value=o==='l'?'l':'p'};
 ['lo','lc','lr','im'].forEach(f=>$(f).onchange=()=>{if(f!=='im')setLay();loadT();ui();render()});
-$('clr').onclick=()=>{$('data').value='';fname='';SELX.clear();render()};
+$('clr').onclick=()=>{$('data').value='';fname='';SELX.clear();render();if(!$('sb').hidden)srender();if(!$('mb').hidden)mrender()};
 $('prt').onclick=()=>{parse();if(!last.items.length)return say('Nothing to print yet – choose a file or paste items first.','bad');if(last.items.length-SELX.size<1)return say('No items are selected – open “Choose items…” and tick the items to print.','bad');$('sm').checked=false;render();(()=>{const q=$('lay').value.split(',');window.bm?bm.print({pageSize:q[4]||'A4',landscape:q[2]==='l',dialog:false}):window.print()})()};
 ['lay','im','cm','cur','rowsn','cd','ccur'].forEach(f=>{const v=S.get('bm_'+f);if(v!==null)$(f).value=v});const d0=S.get('bm_data');if(d0!==null)$('data').value=d0;
 try{MAP=JSON.parse(S.get('bm_map'))}catch(e){}MAP=MAP||{bc:0,n:1,a:2,z:3,p:4,q:5};try{PICS=JSON.parse(S.get('bm_pics'))||[]}catch(e){}if(!PICS.length){[S.get('bm_himg'),S.get('bm_logo')].forEach((x,i)=>{if(x&&x.length<400000)PICS.push({id:i+1,src:x,role:i?'logo':'pic'})});if(PICS.length)savePics()}
@@ -710,13 +710,13 @@ const _df=divFit;divFit=function(){_df.apply(this,arguments);try{warn()}catch(e)
 /* ---- Preview button (all boards clean) + Print (no preview page) ---- */
 let printBusy=false,printWasEdit=true,printT=0;
 const syncPreview=()=>{const on=!q('sm').checked,b=q('pvbtn');document.body.classList.toggle('previewing',on);b.textContent=on?'✏️ Back to edit':'👁 Preview';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');q('pvhint').textContent=on?'Showing all boards clean. Tap Back to edit to change anything.':'Preview shows all boards clean. Tap again to edit.'};
-q('pvbtn').onclick=()=>{if(printBusy)return;q('sm').checked=!q('sm').checked;render();syncPreview();toast(q('sm').checked?'Edit view: one page, drag parts to place them.':'Preview: all boards clean, no edit lines.')};
+q('pvbtn').onclick=()=>{if(printBusy)return;try{dr=null;HD=null;stop()}catch(e){};q('sm').checked=!q('sm').checked;render();syncPreview();toast(q('sm').checked?'Edit view: one page, drag parts to place them.':'Preview: all boards clean, no edit lines.')};
 const finishPrint=(ok,why)=>{if(!printBusy)return;printBusy=false;document.body.classList.remove('printing');clearTimeout(printT);['side','prev','mb','sb'].forEach(i=>{const e=q(i);if(e)e.inert=false});q('prt').disabled=false;q('pvbtn').disabled=false;q('sm').checked=printWasEdit;render();syncPreview();
  if(ok===true)toast('Sent to the printer ✔');else if(ok===false&&why!=='cancelled'&&why!=='Print job canceled')toast('Printing did not start'+(why?' ('+why+')':'')+'. Check that a printer is installed and set as default in Windows.')};
 if(window.bm&&bm.onPrinted)bm.onPrinted(finishPrint);
 try{localStorage.removeItem('bm_pdlg')}catch(e){}
 q('prt').onclick=()=>{if(printBusy)return;parse();if(!last.items.length)return say('Nothing to print yet – choose a file or paste items first.','bad');if(last.items.length-SELX.size<1)return say('No items are selected – open “Choose items…” and tick the items to print.','bad');
- printBusy=true;document.body.classList.add('printing');printWasEdit=q('sm').checked;q('prt').disabled=true;q('pvbtn').disabled=true;['side','prev','mb','sb'].forEach(i=>{const e=q(i);if(e)e.inert=true});q('sm').checked=false;render();syncPreview();
+ try{dr=null;HD=null;stop()}catch(e){}printBusy=true;document.body.classList.add('printing');printWasEdit=q('sm').checked;q('prt').disabled=true;q('pvbtn').disabled=true;['side','prev','mb','sb'].forEach(i=>{const e=q(i);if(e)e.inert=true});q('sm').checked=false;render();syncPreview();
  const lay=q('lay').value.split(',');
  const go=()=>{try{if(window.bm&&bm.print){bm.print({pageSize:lay[4]||'A4',landscape:lay[2]==='l',dialog:false});clearTimeout(printT);printT=setTimeout(()=>finishPrint(),120000)}else{window.print();finishPrint()}}catch(e){finishPrint(false,e&&e.message)}};
  /* let every board lay out (and pictures decode) before the printer takes the page */
@@ -763,7 +763,7 @@ function bakeForMove(cell,els){
  if(changed){syncAfm();if(msg)toast(msg)}
  return changed}
 window.__bakeForMove=bakeForMove;
-window.addEventListener('pointermove',e=>{if(baked||!(dr||HD))return;const g=dr||HD;if(Math.hypot(e.clientX-g.x0,e.clientY-g.y0)<3)return;baked=true;
+window.addEventListener('pointermove',e=>{if(!q('sm').checked||document.body.classList.contains('printing'))return;if(baked||!(dr||HD))return;const g=dr||HD;if(Math.hypot(e.clientX-g.x0,e.clientY-g.y0)<3)return;baked=true;
  const keys=dr?(dr.multi?dr.multi.map(m=>m.k):[dr.k]):HD.kind==='part'?[HD.k]:HD.kind==='multi'?HD.items.map(i=>i.k):[];
  const els=keys.map(k=>document.querySelector('.cell [data-k="'+k+'"]')).filter(x=>x&&x.matches('.pt'));if(!els.length)return;
  const under=document.elementFromPoint(g.x0,g.y0),cell=(under&&under.closest&&under.closest('.cell'))||els[0].closest('.cell');
