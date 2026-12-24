@@ -338,7 +338,13 @@ function migrateHpic(){if(MIGHPIC||!T.simple)return;const els=[...document.query
  const seen=new Set();let changed=0;
  els.forEach(e=>{const k=e.dataset.k;if(seen.has(k))return;seen.add(k);const q=T.P[k];if(!q||q.absfix)return;
   const img=e.querySelector('img');if(img&&(!img.complete||!img.naturalWidth))return;/* wait for decode refit */
-  const untouched=(q.ax===50&&q.ay===15&&q.aw===96&&!q.x&&!q.y&&(q.w==null||q.w===100)&&(q.h==null||q.h===100));
+  /* x/y are only the user's hand move. If both are 0 the picture was never
+     hand-moved, so ax/ay/aw already hold its intended centre: the simple
+     header default (50/15/96) or the spot captureAbs measured for a legacy
+     design. A size-only change (Selected size %, w/h) must not bake the
+     old flex-flow mid-ticket centre over that. Only a hand-moved picture
+     (x/y nonzero) keeps the exact visual spot it had in the flow. */
+  const untouched=(!q.x&&!q.y);
   if(!untouched){const cell=e.closest('.cell'),cr=cell.getBoundingClientRect(),r=e.getBoundingClientRect();
    if(cr.width<4||cr.height<4||r.width<1)return;
    const tr=(e.style.translate||'').trim().split(/\s+/).map(parseFloat);
